@@ -13,6 +13,8 @@ This exploratory analysis combines GRACE/GRACE-FO satellite gravimetry, ERA5-Lan
 
 The Upper Indus is a mountainous catchment with snow and glacier influence. Monitoring its total water storage can complement climate observations. Khan et al. (2026) integrated downscaled GRACE, land-surface information and groundwater modelling in Bari Doab. The present study addresses a different question at native regional gravimetry scales: how do climate and snow-cover anomalies relate to observed TWS variability?
 
+[Research repository, datasets and reproducible notebooks](https://github.com/MORAWA-dev/grace-indus-water-storage)
+
 ## 2. Study area and methods
 
 HydroBASINS level 7 topology was used to identify the upstream network of the outlet polygon containing 72.70°E, 34.12°N near Tarbela. The resulting operational Upper Indus domain covers 208,285 km² (104 polygons); the connected full basin covers 864,625 km² (361 polygons). The delimitation is approximate and the basin series are nested, not independent.
@@ -20,6 +22,8 @@ HydroBASINS level 7 topology was used to identify the upstream network of the ou
 Monthly observations from January 2003 to December 2023 were retrieved in Google Earth Engine: NASA JPL GRACE/GRACE-FO CRI mascons RL06.3Mv04 (equivalent water thickness in cm, nominal 0.5° grid), ERA5-Land monthly precipitation and 2 m temperature, and Terra MOD10A1 v6.1 daily snow detection. EPSG:4326 sampling with explicit physical pixel-area weighting was performed at approximate scales of 55.66 km, 11 km and 2 km respectively. MODIS pixels were screened for valid NDSI values and basic QA 0–1; snow detection (>0) was averaged across valid days, requiring ten valid days per pixel and valid basin coverage of at least 70%. This is an observed snow-detection frequency, not snow water equivalent.
 
 The 252 calendar months per basin were retained. Missing GRACE observations were not interpolated. TWS was decomposed by ordinary least squares into a linear trend, fixed monthly seasonal components and residuals; a Bartlett HAC covariance estimator used 12 calendar-month lags and zero scores for missing observations. Climate predictors were deseasonalized and detrended; Pearson correlations with TWS residuals were calculated for predictor leads of 0–6 months. HAC regression p-values were adjusted across 42 comparisons using Benjamini–Hochberg. Lag associations are exploratory.
+
+<figure class="research-figure"><img src="https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/figures/study_area.png" alt="Indus and Upper Indus watershed boundaries" loading="lazy"><figcaption>Nested HydroBASINS study domains and approximate Tarbela outlet.</figcaption></figure>
 
 ## 3. Results
 
@@ -44,6 +48,8 @@ Both estimated trends are negative with confidence intervals excluding zero. The
 | Snow detection | 0.172 | 0.0537 | 0.271 | 0.0152 |
 
 The snow analysis uses 208 paired observations in the Indus and 189 in the Upper Indus. Precipitation and temperature same-month correlations each use 210 pairs. Upper Indus snow also shows a significant one-month lead (r = 0.189, adjusted p = 0.0435; n = 190). The strongest absolute same-month coefficient is 0.358, so individual predictors have limited explanatory power.
+
+<figure class="research-figure"><img src="https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/figures/lag_correlations.png" alt="Hydroclimatic lag correlations for both basins" loading="lazy"><figcaption>Exploratory lag analysis; circled points indicate BH-adjusted significance.</figcaption></figure>
 
 ## 4. Discussion and limitations
 
