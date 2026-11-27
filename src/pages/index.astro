@@ -1,0 +1,14 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import {projects} from '../data';
+import {getCollection} from 'astro:content';
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const posts=(await getCollection('blog',({data})=>!data.draft)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
+---
+<Base title="Home">
+  <section class="hero"><div><p class="kicker">Research portfolio · Earth observation</p><h1>Ibrahim Kabore<span>Mapping a changing Earth.</span></h1><p class="lede">I study how satellite observations and machine learning can help characterize agricultural landscapes, soils and environmental processes. My focus is reproducible methods, realistic spatial validation and uncertainty.</p><div class="buttons"><a class="button" href={base+'/projects/'}>Explore projects</a><a class="button secondary" href={base+'/blog/'}>Read research notes</a></div></div>
+  <aside class="evidence"><p class="kicker">Featured experiment</p><h2>Crop mapping under geographic shift</h2><div class="barchart"><div class="barlabel"><span>U-Net fusion</span><strong>12.94%</strong></div><div class="bar baseline" style="width:51.76%"></div><div class="barlabel"><span>TerraMind fusion</span><strong>18.59%</strong></div><div class="bar" style="width:74.36%"></div></div><p class="small">Crop macro-F1, southern PASTIS-R holdout. Bars use a 0–25% scale. Absolute performance remains limited.</p><a href={base+'/blog/terramind-geographic-generalization/'}>Read the experiment</a></aside></section>
+  <section class="section"><h2>Selected research</h2><p class="small">Experiments across optical, radar and hyperspectral Earth observation.</p><div class="grid">{projects.slice(0,3).map(project=><ProjectCard project={project}/>)}</div><p><a href={base+'/projects/'}>All projects</a></p></section>
+  <section class="section"><h2>Research notes</h2><div class="postlist">{posts.map(p=><article class="postitem"><div class="tag">{p.data.tags.join(' · ')}</div><h2><a href={base+'/blog/'+p.id+'/'}>{p.data.title}</a></h2><p>{p.data.description}</p></article>)}</div></section>
+</Base>

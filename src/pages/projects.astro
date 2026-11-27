@@ -1,0 +1,6 @@
+---
+import Base from '../layouts/Base.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import {projects} from '../data';
+---
+<Base title="Projects"><div class="pagehead"><p class="kicker">Applied research</p><h1>Projects</h1><p class="lede">Experiments with documented methods, meaningful baselines and explicit limitations.</p></div><section class="section grid">{projects.map(project=><ProjectCard project={project}/>)}</section></Base>

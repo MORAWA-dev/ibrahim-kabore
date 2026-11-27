@@ -1,0 +1,9 @@
+---
+import Base from '../../layouts/Base.astro';
+import {getCollection,render} from 'astro:content';
+export async function getStaticPaths(){return (await getCollection('blog',({data})=>!data.draft)).map(post=>({params:{id:post.id},props:{post}}))}
+const {post}=Astro.props;
+const {Content}=await render(post);
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+---
+<Base title={post.data.title} description={post.data.description}><article class="article"><a href={base+'/blog/'}>All research notes</a><p class="kicker">{post.data.tags.join(' · ')}</p><h1>{post.data.title}</h1><p class="lede">{post.data.description}</p><p class="small">Ibrahim Kabore · {post.data.date.toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})} · Research note</p><hr/><Content/></article></Base>
