@@ -1,4 +1,12 @@
 ---
 const { project } = Astro.props;
+const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+const items: Record<string,{image:string,post:string}> = {
+  'TerraMind crop mapping':{image:'terramind/06_segmentation_comparison.png',post:'terramind-geographic-generalization'},
+  'LUCAS soil organic carbon':{image:'lucas/04_aggregate_observed_predicted.png',post:'lucas-soc'},
+  'Prithvi burn scar segmentation':{image:'prithvi/04_segmentation_comparison.png',post:'prithvi-burn-scars'},
+  'EnMAP hyperspectral crops':{image:'enmap/04_parcel_maps.png',post:'enmap-crop-spectra'}
+};
+const item=items[project.name];
 ---
-<article class="card"><div class="tag">{project.area}</div><h3>{project.name}</h3><p>{project.description}</p><p class="result">{project.result}</p><p class="small">{project.note}</p></article>
+<article class="card research-card">{item&&<a href={base+'/blog/'+item.post+'/'}><img class="project-image" src={base+'/images/'+item.image} alt={'Original research figure: '+project.name} loading="lazy"/></a>}<div class="tag">{project.area}</div><h3>{item?<a href={base+'/blog/'+item.post+'/'}>{project.name}</a>:project.name}</h3><p>{project.description}</p><p class="result">{project.result}</p><p class="small">{project.note}</p>{item&&<a class="read-study" href={base+'/blog/'+item.post+'/'}>Read the study</a>}</article>

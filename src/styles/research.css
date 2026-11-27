@@ -1,0 +1,9 @@
+.research-card .project-image{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:5px;margin-bottom:19px}
+.research-card h3 a{color:var(--ink);text-decoration:none}
+.research-card h3 a:hover{text-decoration:underline;text-decoration-color:var(--accent)}
+.read-study{display:inline-block;font-weight:600;margin-top:15px}
+.research-figure{margin:2.1rem 0}
+.research-figure a{display:block}
+.research-figure img{display:block;width:100%;height:auto;max-width:100%;background:white;border:1px solid var(--line);border-radius:4px}
+.research-figure figcaption{font-size:0.9rem;line-height:1.5;color:var(--muted);margin-top:0.8rem}
+@media(min-width:1050px){.research-figure.wide{width:calc(100% + 280px);margin-left:-140px;margin-right:-140px}}

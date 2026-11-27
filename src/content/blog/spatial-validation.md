@@ -13,6 +13,11 @@ Nearby satellite patches can share sensor acquisitions, landscape conditions and
 
 Start by defining the deployment question. To predict new fields inside a familiar region, use blocks that separate nearby observations. For transfer to a new region, reserve an entire region. Check actual distances between footprints or centroids, and document which distance definition was used.
 
+<figure class="research-figure">
+  <a href="/ibrahim-kabore/images/terramind/02_frozen_regions.png"><img src="/ibrahim-kabore/images/terramind/02_frozen_regions.png" alt="Example of regional geographic holdout used in the crop mapping experiment" loading="lazy"></a>
+  <figcaption>Actual regional split from the PASTIS-R pilot: the southern test region is geographically separated from development data.</figcaption>
+</figure>
+
 Fit scaling, feature selection and model parameters on training data alone. Select checkpoints using validation data. Inspect the test set only after configurations are frozen.
 
 ## Reporting
