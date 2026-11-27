@@ -23,7 +23,7 @@ Monthly observations from January 2003 to December 2023 were retrieved in Google
 
 The 252 calendar months per basin were retained. Missing GRACE observations were not interpolated. TWS was decomposed by ordinary least squares into a linear trend, fixed monthly seasonal components and residuals; a Bartlett HAC covariance estimator used 12 calendar-month lags and zero scores for missing observations. Climate predictors were deseasonalized and detrended; Pearson correlations with TWS residuals were calculated for predictor leads of 0–6 months. HAC regression p-values were adjusted across 42 comparisons using Benjamini–Hochberg. Lag associations are exploratory.
 
-<figure class="research-figure"><img src="https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/figures/study_area.png" alt="Indus and Upper Indus watershed boundaries" loading="lazy"><figcaption>Nested HydroBASINS study domains and approximate Tarbela outlet.</figcaption></figure>
+<figure class="research-figure"><img src="https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/qgis/upper_indus_elevation_map.png" alt="SRTM elevation and Indus and Upper Indus watershed boundaries" loading="lazy"><figcaption>SRTM elevation and nested HydroBASINS domains, with the approximate Tarbela outlet.</figcaption></figure>
 
 ## 3. Results
 
