@@ -8,24 +8,39 @@ import { withBase } from '../utils/site';
   description="Background, research direction, and contact links for Ibrahim Kabore."
 >
   <div class="pagehead">
-    <p class="kicker">Academic profile</p>
-    <h1>About</h1>
+    <div class="identity-block">
+      <img
+        class="identity-avatar"
+        src={withBase('/images/profile.jpg')}
+        alt="Portrait of Ibrahim Kabore"
+        width="72"
+        height="72"
+      />
+      <div class="identity-meta">
+        <p class="kicker">Academic profile</p>
+        <h1>About</h1>
+      </div>
+    </div>
     <p class="lede">
-      I am Ibrahim Kabore, a geomatics and remote sensing researcher working on geospatial machine
-      learning, soil spectroscopy, and reproducible Earth observation workflows.
+      I am Ibrahim Kabore, a geomatics and environmental data science researcher working on remote
+      sensing, Vis–NIR soil spectroscopy, and geospatial machine learning.
     </p>
   </div>
 
   <section class="section">
     <h2>Background</h2>
     <p>
-      <strong>MSc in Geomatics and Remote Sensing</strong><br />
+      I hold an <strong>MSc in Geomatics and Environment (Machine Learning)</strong> (2025) and a
+      <strong>BSc in Earth Sciences (Geomatics and Land Planning)</strong> (2023) from
       Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.
     </p>
     <p>
-      My graduate work examined cross-library harmonization of Moroccan and Mediterranean Vis–NIR
-      soil spectral libraries for soil organic matter estimation, with an emphasis on honest
-      uncertainty quantification and negative-result reporting.
+      In 2025, I worked as a Data Science Intern at the <strong>UM6P Center for Remote Sensing
+      Applications (CRSA)</strong> in Ben Guerir, building standardized Vis–NIR soil spectroscopy
+      pipelines, prediction uncertainty intervals, and cross-library harmonization benchmarks across
+      Moroccan and Mediterranean soil datasets. Earlier (2024–2025), I conducted radar-based crop
+      monitoring research in the Sidi Bennour region using Sentinel-1 SAR and climate time series in
+      Google Earth Engine.
     </p>
   </section>
 
@@ -44,10 +59,26 @@ import { withBase } from '../utils/site';
   <section class="section">
     <h2>Contact &amp; profiles</h2>
     <p>
-      <a href="https://github.com/MORAWA-dev" rel="me">GitHub (MORAWA-dev)</a> ·{' '}
-      <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID (0009-0006-1008-5628)</a> ·{' '}
-      <a href={withBase('/cv/')}>Academic CV</a> ·{' '}
-      <a href={withBase('/rss.xml')}>RSS feed</a>
+      <strong>Direct email:</strong> <a href="mailto:ibrakabore01@gmail.com">ibrakabore01@gmail.com</a>
+    </p>
+    <p>
+      <strong>Research &amp; publications:</strong>{' '}
+      <a href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en" rel="me">Google Scholar</a> ·{' '}
+      <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID</a> ·{' '}
+      <a href="https://www.researchgate.net/profile/Ibrahim-Kabore-4?ev=hdr_xprf" rel="me">ResearchGate</a> ·{' '}
+      <a href={withBase('/cv/')}>Academic CV</a>
+    </p>
+    <p>
+      <strong>Code &amp; engineering:</strong>{' '}
+      <a href="https://github.com/MORAWA-dev" rel="me">GitHub</a> ·{' '}
+      <a href="https://huggingface.co/kimcomehome" rel="me">Hugging Face</a> ·{' '}
+      <a href="https://www.kaggle.com/beingalbarka" rel="me">Kaggle</a> ·{' '}
+      <a href="https://www.linkedin.com/in/ibrahimkabore/" rel="me">LinkedIn</a> ·{' '}
+      <a href="https://agenticbrahim.dev/" rel="me">AI Engineering Portfolio</a>
+    </p>
+    <p class="small">
+      Outside research: <a href="https://www.chess.com/member/yaaba000001k">Chess.com</a> ·{' '}
+      <a href={withBase('/rss.xml')}>Blog RSS feed</a>
     </p>
   </section>
 </Base>

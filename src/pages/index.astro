@@ -13,11 +13,19 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   <section class="hero">
     <div>
       <div class="identity-block">
-        <div class="identity-mark" aria-hidden="true">IK</div>
+        <img
+          class="identity-avatar"
+          src={withBase('/images/profile.jpg')}
+          alt="Portrait of Ibrahim Kabore"
+          width="72"
+          height="72"
+        />
         <div class="identity-meta">
           <h1>Ibrahim Kabore</h1>
-          <p class="identity-role">Geomatics &amp; Remote Sensing Researcher</p>
-          <p class="identity-affil">MSc, Université Sultan Moulay Slimane · Beni Mellal, Morocco</p>
+          <p class="identity-role">Geomatics &amp; Remote Sensing Researcher · GeoAI</p>
+          <p class="identity-affil">
+            MSc Geomatics &amp; Environment (USMS Beni Mellal) · Former Data Science Intern, UM6P CRSA
+          </p>
         </div>
       </div>
 
@@ -26,11 +34,15 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         models, with an emphasis on reproducible baselines, spatial holdouts, and explicit uncertainty.
       </p>
 
-      <div class="identity-links" aria-label="Research profiles">
-        <a href="https://github.com/MORAWA-dev" rel="me">GitHub ↗</a>
+      <div class="identity-links" aria-label="Research profiles and contact">
+        <a href="mailto:ibrakabore01@gmail.com">Email</a>
+        <a href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en" rel="me">Google Scholar ↗</a>
         <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID ↗</a>
-        <a href={withBase('/cv/')}>Academic CV</a>
-        <a href={withBase('/about/')}>About &amp; contact</a>
+        <a href="https://www.researchgate.net/profile/Ibrahim-Kabore-4?ev=hdr_xprf" rel="me">ResearchGate ↗</a>
+        <a href="https://github.com/MORAWA-dev" rel="me">GitHub ↗</a>
+        <a href="https://huggingface.co/kimcomehome" rel="me">Hugging Face ↗</a>
+        <a href="https://www.linkedin.com/in/ibrahimkabore/" rel="me">LinkedIn ↗</a>
+        <a href={withBase('/cv/')}>CV</a>
       </div>
 
       <div class="buttons">

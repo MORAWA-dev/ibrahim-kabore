@@ -5,33 +5,64 @@ import { withBase } from '../utils/site';
 ---
 <Base
   title="CV"
-  description="Academic Curriculum Vitae of Ibrahim Kabore: education, MSc thesis, research studies, and technical methods."
+  description="Academic Curriculum Vitae of Ibrahim Kabore: education, UM6P CRSA research experience, GeoAI studies, and downloadable CV."
 >
   <div class="pagehead">
     <p class="kicker">Curriculum Vitae</p>
     <h1>Ibrahim Kabore</h1>
     <p class="lede">
-      Geomatics, Remote Sensing &amp; GeoAI Researcher · Beni Mellal, Morocco
+      Geomatics &amp; Environmental Data Science Engineer · Remote Sensing &amp; GeoAI · Morocco
     </p>
     <div class="buttons no-print">
-      <button class="button" type="button" onclick="window.print()">
-        Save / Print CV (PDF)
+      <a class="button" href={withBase('/docs/Ibrahim_Kabore_CV.pdf')} download>
+        Download CV (PDF)
+      </a>
+      <button class="button secondary" type="button" onclick="window.print()">
+        Print this page
       </button>
+      <a class="button secondary" href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en">
+        Google Scholar ↗
+      </a>
       <a class="button secondary" href="https://orcid.org/0009-0006-1008-5628">
         ORCID ↗
-      </a>
-      <a class="button secondary" href="https://github.com/MORAWA-dev">
-        GitHub ↗
       </a>
     </div>
   </div>
 
   <section class="cv-section">
+    <h2>Research Experience</h2>
+    <div class="cv-row">
+      <span class="cv-date">Feb 2025 – Jul 2025</span>
+      <div>
+        <strong>Data Science Intern (Soil Spectroscopy &amp; ML Modeling)</strong><br />
+        <em>UM6P — Center for Remote Sensing Applications (CRSA), Ben Guerir, Morocco</em>
+        <p class="small">
+          Engineered Vis–NIR soil spectral pipelines (SNV/MSC, PCA), trained Random Forest and SVR
+          models for soil organic matter estimation, quantified prediction confidence intervals, and
+          evaluated cross-library harmonization across Moroccan and Mediterranean soil datasets.
+        </p>
+      </div>
+    </div>
+    <div class="cv-row">
+      <span class="cv-date">Feb 2024 – Jul 2025</span>
+      <div>
+        <strong>Remote Sensing Researcher (Radar-Based Monitoring)</strong><br />
+        <em>Research Project, Sidi Bennour Region, Morocco</em>
+        <p class="small">
+          Built Google Earth Engine workflows for multi-temporal Sentinel-1 SAR, integrated CHIRPS
+          rainfall and ERA5 climate data with vegetation indices, and analyzed crop resilience across
+          irrigated and rainfed systems.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
     <h2>Education</h2>
     <div class="cv-row">
-      <span class="cv-date">MSc (2025)</span>
+      <span class="cv-date">Jul 2025</span>
       <div>
-        <strong>MSc in Geomatics and Remote Sensing</strong><br />
+        <strong>Master of Science in Geomatics and Environment (Machine Learning)</strong><br />
         Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.<br />
         <span class="small">
           Thesis: Harmonization of Moroccan and Mediterranean Vis–NIR soil spectral libraries for
@@ -39,10 +70,17 @@ import { withBase } from '../utils/site';
         </span>
       </div>
     </div>
+    <div class="cv-row">
+      <span class="cv-date">Sep 2023</span>
+      <div>
+        <strong>Bachelor of Science in Earth Sciences (Geomatics and Land Planning)</strong><br />
+        Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.
+      </div>
+    </div>
   </section>
 
   <section class="cv-section">
-    <h2>Research &amp; Technical Studies</h2>
+    <h2>Selected Studies &amp; Technical Reports</h2>
     {publications.map((pub) => (
       <div class="cv-row">
         <span class="cv-date">{pub.year} · {pub.kind}</span>
@@ -64,34 +102,41 @@ import { withBase } from '../utils/site';
     <div class="cv-row">
       <span class="cv-date">Earth Observation</span>
       <div>
-        Sentinel-1 SAR, Sentinel-2, Harmonized Landsat Sentinel-2 (HLS), EnMAP hyperspectral,
-        GRACE/GRACE-FO gravimetry, MODIS, ERA5-Land, HydroBASINS, Google Earth Engine, QGIS.
+        Google Earth Engine, Sentinel-1 SAR, Sentinel-2, Harmonized Landsat Sentinel-2 (HLS),
+        EnMAP hyperspectral, CYGNSS GNSS-R, GRACE/GRACE-FO gravimetry, MODIS, ERA5-Land, CHIRPS,
+        QGIS, Rasterio, GDAL.
       </div>
     </div>
     <div class="cv-row">
       <span class="cv-date">GeoAI &amp; ML</span>
       <div>
-        PyTorch, geospatial foundation models (TerraMind, Prithvi), Vis–NIR soil spectroscopy,
-        CatBoost, spatial regression, SHAP interpretation.
+        PyTorch, geospatial foundation models (TerraMind, Prithvi), Vis–NIR chemometrics (PLSR,
+        SVR, SNV/MSC), Random Forest, CatBoost, SHAP interpretation, LLM RAG and QLoRA workflows.
       </div>
     </div>
     <div class="cv-row">
-      <span class="cv-date">Validation &amp; Stats</span>
+      <span class="cv-date">Validation &amp; Tools</span>
       <div>
-        Python, R, spatial block cross-validation, regional geographic holdouts, paired spatial
-        block-bootstrap confidence intervals, Bartlett HAC time-series covariance.
+        Python, R (Shiny), SQL, Docker, Git, LaTeX, spatial block cross-validation, regional
+        geographic holdouts, paired spatial block-bootstrap intervals, Bartlett HAC inference.
       </div>
     </div>
   </section>
 
   <section class="cv-section">
-    <h2>Academic Profiles &amp; Documents</h2>
+    <h2>Academic Profiles &amp; Contact</h2>
     <div class="cv-row">
-      <span class="cv-date">Identifiers</span>
+      <span class="cv-date">Links</span>
       <div>
-        <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID: 0009-0006-1008-5628</a><br />
-        <a href="https://github.com/MORAWA-dev" rel="me">GitHub: github.com/MORAWA-dev</a><br />
-        <a href={withBase('/rss.xml')}>Research Blog RSS Feed</a>
+        Email: <a href="mailto:ibrakabore01@gmail.com">ibrakabore01@gmail.com</a><br />
+        Google Scholar: <a href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en" rel="me">KD0o82oAAAAJ</a><br />
+        ORCID: <a href="https://orcid.org/0009-0006-1008-5628" rel="me">0009-0006-1008-5628</a><br />
+        ResearchGate: <a href="https://www.researchgate.net/profile/Ibrahim-Kabore-4?ev=hdr_xprf" rel="me">Ibrahim-Kabore-4</a><br />
+        GitHub: <a href="https://github.com/MORAWA-dev" rel="me">MORAWA-dev</a> ·
+        Hugging Face: <a href="https://huggingface.co/kimcomehome" rel="me">kimcomehome</a> ·
+        Kaggle: <a href="https://www.kaggle.com/beingalbarka" rel="me">beingalbarka</a><br />
+        LinkedIn: <a href="https://www.linkedin.com/in/ibrahimkabore/" rel="me">in/ibrahimkabore</a> ·
+        AI Engineering site: <a href="https://agenticbrahim.dev/" rel="me">agenticbrahim.dev</a>
       </div>
     </div>
   </section>

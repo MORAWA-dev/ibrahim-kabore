@@ -268,23 +268,13 @@ h1 {
   margin-bottom: 18px;
 }
 
-.identity-mark {
-  width: 56px;
-  height: 56px;
+.identity-avatar {
+  width: 72px;
+  height: 72px;
   border-radius: 6px;
-  background: var(--accent);
-  color: #ffffff;
-  display: grid;
-  place-items: center;
-  font-family: var(--mono);
-  font-size: 1.05rem;
-  font-weight: 600;
-  letter-spacing: 0.04em;
+  object-fit: cover;
+  border: 1px solid var(--line);
   flex-shrink: 0;
-}
-
-:root[data-theme='dark'] .identity-mark {
-  color: #0d161f;
 }
 
 .identity-meta h1 {
