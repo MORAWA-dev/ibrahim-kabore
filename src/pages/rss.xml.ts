@@ -8,7 +8,7 @@ export async function GET(context: { site: URL | undefined }) {
   );
 
   return rss({
-    title: 'Ibrahim Kabore — Research Notes',
+    title: 'Ibrahim Kabore: Research Notes',
     description:
       'Geomatics, remote sensing, GeoAI, and spatial data science notes by Ibrahim Kabore.',
     site: context.site ?? 'https://morawa-dev.github.io',

@@ -13,11 +13,10 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   <section class="hero">
     <div>
       <p class="kicker">Geomatics · Remote Sensing · GeoAI</p>
-      <h1>Mapping a changing Earth<span>with spatial rigor.</span></h1>
+      <h1>Earth observation and geospatial machine learning.</h1>
       <p class="lede">
-        I study how satellite observations, spectroscopy, and machine learning characterize agricultural
-        landscapes, soils, and hydrology—with reproducible baselines, spatial holdouts, and stated
-        uncertainty.
+        Research notes and reproducible experiments in remote sensing, soil spectroscopy, and spatial
+        validation, with baselines and explicit limitations.
       </p>
       <div class="buttons">
         <a class="button" href={withBase('/notes/')}>Read research notes</a>

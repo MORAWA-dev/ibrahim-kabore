@@ -92,7 +92,7 @@ export const projects: ProjectStudy[] = [
   {
     name: 'MSc soil spectroscopy',
     area: 'Vis–NIR · soil organic matter',
-    status: 'Master’s research',
+    status: "Master's research",
     description:
       'Investigated spectral harmonization between Moroccan and Mediterranean soil libraries and assessed predictive uncertainty.',
     result: 'Ben-Dor correction did not improve prediction.',
@@ -110,7 +110,7 @@ export const publications: PublicationEntry[] = [
       'Harmonization of Moroccan and Mediterranean Vis–NIR soil spectral libraries for soil organic matter prediction',
     authors: 'Ibrahim Kabore',
     venue:
-      'MSc Thesis, Université Sultan Moulay Slimane — Faculty of Sciences and Techniques, Beni Mellal, Morocco (Manuscript in preparation)',
+      'MSc Thesis, Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco (Manuscript in preparation)',
     year: 2025,
     summary:
       'Evaluated cross-library spectral harmonization (including Ben-Dor internal soil standard correction), regression models, and prediction uncertainty for soil organic matter estimation. Observed that Ben-Dor correction did not improve cross-library predictive accuracy.',
