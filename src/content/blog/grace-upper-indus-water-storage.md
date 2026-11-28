@@ -2,6 +2,8 @@
 title: "Water storage decline in the Upper Indus Basin"
 description: "A GRACE/GRACE-FO analysis of terrestrial water storage and hydroclimatic anomalies from 2003 to 2023."
 date: 2026-11-27
+kind: "Analysis"
+repo: "https://github.com/MORAWA-dev/grace-indus-water-storage"
 tags: ["GRACE", "Hydrology", "Cryosphere", "Time series"]
 ---
 

@@ -1,0 +1,104 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications, researchDirections } from '../data';
+import { withBase } from '../utils/site';
+---
+<Base
+  title="Publications"
+  description="Manuscripts in preparation, technical reports, and research directions by Ibrahim Kabore."
+>
+  <div class="pagehead">
+    <p class="kicker">Academic output</p>
+    <h1>Publications &amp; reports</h1>
+    <p class="lede">
+      Thesis work, reproducible technical reports, and empirical pilots. Pre-publication manuscripts
+      are marked explicitly without overclaiming peer-reviewed status.
+    </p>
+  </div>
+
+  <section class="section">
+    <h2>Manuscripts &amp; technical notes</h2>
+    <div>
+      {publications.map((pub) => (
+        <article class="pub-item" id={pub.id}>
+          <div class="tag">
+            {pub.kind} · {pub.year}
+          </div>
+          <h3 class="pub-title">{pub.title}</h3>
+          <p class="small">
+            {pub.authors} — <em>{pub.venue}</em>
+          </p>
+          <p>{pub.summary}</p>
+          <div class="pub-actions">
+            {pub.noteSlug && (
+              <a class="pub-btn" href={withBase(`/notes/${pub.noteSlug}/`)}>
+                Read note →
+              </a>
+            )}
+            {pub.repo && (
+              <a class="pub-btn" href={pub.repo}>
+                Code &amp; data ↗
+              </a>
+            )}
+            <button
+              class="pub-btn"
+              type="button"
+              data-bib-toggle={pub.id}
+              aria-expanded="false"
+            >
+              BibTeX
+            </button>
+          </div>
+          <div class="pub-details" id={`bib-${pub.id}`} hidden>
+            <div class="cite-head">
+              <span class="small mono">BibTeX</span>
+              <button class="pub-btn" type="button" data-copy-bib={pub.id}>
+                Copy
+              </button>
+            </div>
+            <pre><code id={`bib-code-${pub.id}`}>{pub.bibtex}</code></pre>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Research directions</h2>
+    <div class="grid">
+      {researchDirections.map((dir) => (
+        <article class="card">
+          <h3>{dir.title}</h3>
+          <p>{dir.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <script is:inline>
+    document.querySelectorAll('[data-bib-toggle]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-bib-toggle');
+        const box = document.getElementById(`bib-${id}`);
+        if (!box) return;
+        const willShow = box.hasAttribute('hidden');
+        box.toggleAttribute('hidden', !willShow);
+        btn.setAttribute('aria-expanded', String(willShow));
+      });
+    });
+
+    document.querySelectorAll('[data-copy-bib]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const id = btn.getAttribute('data-copy-bib');
+        const code = document.getElementById(`bib-code-${id}`);
+        if (!code) return;
+        await navigator.clipboard.writeText(code.textContent || '');
+        const original = btn.textContent;
+        btn.textContent = 'Copied';
+        setTimeout(() => {
+          btn.textContent = original;
+        }, 1600);
+      });
+    });
+  </script>
+</Base>

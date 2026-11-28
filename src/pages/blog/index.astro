@@ -1,8 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import {getCollection} from 'astro:content';
-const base=import.meta.env.BASE_URL.replace(/\/$/,'');
-const posts=(await getCollection('blog',({data})=>!data.draft)).sort((a,b)=>b.data.date.valueOf()-a.data.date.valueOf());
-const tags=[...new Set(posts.flatMap(p=>p.data.tags))].sort();
+import { withBase } from '../../utils/site';
+const target = withBase('/notes/');
 ---
-<Base title="Blog"><div class="pagehead"><p class="kicker">Technical writing</p><h1>Research notes</h1><p class="lede">Notes on remote sensing experiments, methods and what the results actually establish.</p></div><div class="filters"><input id="search" type="search" placeholder="Search articles" aria-label="Search articles"/><select id="tag" aria-label="Filter by topic"><option value="">All topics</option>{tags.map(t=><option value={t}>{t}</option>)}</select></div><div class="postlist">{posts.map(p=><article class="postitem" data-post data-tags={JSON.stringify(p.data.tags)}><div class="tag">{p.data.tags.join(' · ')}</div><h2><a href={base+'/blog/'+p.id+'/'}>{p.data.title}</a></h2><p>{p.data.description}</p><time class="small" datetime={p.data.date.toISOString()}>{p.data.date.toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})}</time></article>)}</div><p id="empty" hidden>No matching articles.</p><script>const search=document.querySelector<HTMLInputElement>('#search')!;const tag=document.querySelector<HTMLSelectElement>('#tag')!;const posts=[...document.querySelectorAll<HTMLElement>('[data-post]')];function filter(){let n=0;posts.forEach(p=>{const ok=p.textContent!.toLowerCase().includes(search.value.toLowerCase())&&(!tag.value||JSON.parse(p.dataset.tags!).includes(tag.value));p.hidden=!ok;if(ok)n++});document.getElementById('empty')!.hidden=n!==0;}search.addEventListener('input',filter);tag.addEventListener('change',filter);</script></Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>Redirecting to Research Notes</title>
+</head>
+<body>
+  <p>Moved to <a href={target}>Research notes</a>.</p>
+</body>
+</html>

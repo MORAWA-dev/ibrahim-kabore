@@ -1,4 +1,56 @@
 ---
 import Base from '../layouts/Base.astro';
+import { withBase } from '../utils/site';
 ---
-<Base title="About"><div class="pagehead"><p class="kicker">Academic profile</p><h1>About me</h1><p class="lede">I am Ibrahim Kabore, a graduate in geomatics and remote sensing with research interests in geospatial machine learning, soil science and precision agriculture.</p></div><section class="section"><h2>Education</h2><p><strong>MSc in Geomatics and Remote Sensing</strong><br/>Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.</p></section><section class="section"><h2>Methods and tools</h2><p>Python, R, QGIS, Google Earth Engine, PyTorch, satellite time series, Vis–NIR spectroscopy, spatial validation and model interpretation.</p></section><section class="section"><h2>Connect</h2><p><a href="https://github.com/MORAWA-dev">GitHub profile</a> · <a href="https://orcid.org/0009-0006-1008-5628">ORCID</a></p></section></Base>
+<Base
+  title="About"
+  description="Academic profile, education, and research methods of Ibrahim Kabore."
+>
+  <div class="pagehead">
+    <p class="kicker">Academic profile</p>
+    <h1>About</h1>
+    <p class="lede">
+      I am Ibrahim Kabore, a geomatics and remote sensing researcher working on geospatial machine
+      learning, soil spectroscopy, and reproducible Earth observation workflows.
+    </p>
+  </div>
+
+  <section class="section">
+    <h2>Education</h2>
+    <p>
+      <strong>MSc in Geomatics and Remote Sensing</strong><br />
+      Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.
+    </p>
+    <p class="small">
+      Thesis work focused on harmonizing Moroccan and Mediterranean Vis–NIR soil spectral libraries
+      for soil organic matter estimation and predictive uncertainty.
+    </p>
+  </section>
+
+  <section class="section">
+    <h2>Methods &amp; technical stack</h2>
+    <div class="grid">
+      <article class="card">
+        <h3>Earth observation &amp; GIS</h3>
+        <p>Sentinel-1 SAR, Sentinel-2, HLS, EnMAP hyperspectral, GRACE/GRACE-FO, MODIS, Google Earth Engine, QGIS.</p>
+      </article>
+      <article class="card">
+        <h3>GeoAI &amp; modeling</h3>
+        <p>PyTorch, geospatial foundation models (TerraMind, Prithvi), Vis–NIR chemometrics, CatBoost, spatial regression.</p>
+      </article>
+      <article class="card">
+        <h3>Validation &amp; tooling</h3>
+        <p>Python, R, spatial block cross-validation, paired block-bootstrap intervals, HAC time-series inference.</p>
+      </article>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>Identifiers &amp; links</h2>
+    <p>
+      <a href="https://github.com/MORAWA-dev" rel="me">GitHub (MORAWA-dev)</a> ·{' '}
+      <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID (0009-0006-1008-5628)</a> ·{' '}
+      <a href={withBase('/rss.xml')}>RSS feed</a>
+    </p>
+  </section>
+</Base>

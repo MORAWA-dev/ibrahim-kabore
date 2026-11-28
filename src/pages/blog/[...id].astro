@@ -1,9 +1,24 @@
 ---
-import Base from '../../layouts/Base.astro';
-import {getCollection,render} from 'astro:content';
-export async function getStaticPaths(){return (await getCollection('blog',({data})=>!data.draft)).map(post=>({params:{id:post.id},props:{post}}))}
-const {post}=Astro.props;
-const {Content}=await render(post);
-const base=import.meta.env.BASE_URL.replace(/\/$/,'');
+import { getCollection } from 'astro:content';
+import { withBase } from '../../utils/site';
+
+export async function getStaticPaths() {
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id } }));
+}
+
+const { id } = Astro.params;
+const target = withBase(`/notes/${id}/`);
 ---
-<Base title={post.data.title} description={post.data.description}><article class="article"><a href={base+'/blog/'}>All research notes</a><p class="kicker">{post.data.tags.join(' · ')}</p><h1>{post.data.title}</h1><p class="lede">{post.data.description}</p><p class="small">Ibrahim Kabore · {post.data.date.toLocaleDateString('en',{year:'numeric',month:'long',day:'numeric',timeZone:'UTC'})} · Research note</p><hr/><Content/></article></Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>Redirecting to Research Note</title>
+</head>
+<body>
+  <p>Moved to <a href={target}>the updated note URL</a>.</p>
+</body>
+</html>

@@ -1,4 +1,16 @@
 ---
-import Base from '../layouts/Base.astro';
+import { withBase } from '../utils/site';
+const target = withBase('/publications/');
 ---
-<Base title="Research"><div class="pagehead"><p class="kicker">Research interests</p><h1>Research</h1><p class="lede">Connecting quantitative Earth observation, soil science and machine learning.</p></div><section class="section"><h2>Master's thesis</h2><p>Harmonization of Moroccan and Mediterranean Vis–NIR soil spectral libraries for soil organic matter prediction. The study investigated Ben-Dor spectral correction, regression models and uncertainty; the correction did not improve predictive performance.</p><p class="small">Manuscript in preparation; no publication claim is made.</p></section><section class="section"><h2>Current directions</h2><div class="grid"><article class="card"><h3>Digital soil mapping</h3><p>Soil spectroscopy, carbon estimation and interpretable regression.</p></article><article class="card"><h3>Multimodal EO</h3><p>Optical-radar fusion and foundation model evaluation under geographic shift.</p></article><article class="card"><h3>Trustworthy GeoAI</h3><p>Spatial holdouts, class-balanced metrics and uncertainty analysis.</p></article></div></section></Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>Redirecting to Publications</title>
+</head>
+<body>
+  <p>Moved to <a href={target}>Publications</a>.</p>
+</body>
+</html>

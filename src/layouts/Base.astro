@@ -1,30 +1,105 @@
 ---
 import '../styles/global.css';
 import '../styles/research.css';
-const { title='Ibrahim Kabore', description='Earth observation, geospatial machine learning and soil science.' } = Astro.props;
-const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const links=[['Home','/'],['Research','/research/'],['Projects','/projects/'],['Blog','/blog/'],['About','/about/']];
+import { withBase } from '../utils/site';
+
+interface Props {
+  title?: string;
+  description?: string;
+  ogType?: 'website' | 'article';
+}
+
+const {
+  title = 'Ibrahim Kabore',
+  description = 'Geomatics, remote sensing, GeoAI, and spatial data science research notes by Ibrahim Kabore.',
+  ogType = 'website',
+} = Astro.props;
+
+const pageTitle = title === 'Ibrahim Kabore' ? 'Ibrahim Kabore — Remote Sensing & GeoAI' : `${title} | Ibrahim Kabore`;
+const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
+
+const links = [
+  ['Notes', '/notes/'],
+  ['Publications', '/publications/'],
+  ['Projects', '/projects/'],
+  ['About', '/about/'],
+] as const;
+
+function isActive(targetPath: string): boolean {
+  const fullTarget = withBase(targetPath).replace(/\/$/, '') || '/';
+  if (targetPath === '/notes/' && currentPath.startsWith(withBase('/notes/').replace(/\/$/, ''))) {
+    return true;
+  }
+  return currentPath === fullTarget;
+}
 ---
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8"/><meta name="viewport" content="width=device-width, initial-scale=1"/>
-  <meta name="description" content={description}/><title>{title} | Ibrahim Kabore</title>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content={description} />
+  <title>{pageTitle}</title>
+  <link rel="canonical" href={canonicalURL} />
+  <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
+  <link rel="alternate" type="application/rss+xml" title="Ibrahim Kabore — Research Notes" href={withBase('/rss.xml')} />
+  <meta property="og:title" content={pageTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:type" content={ogType} />
+  <meta property="og:url" content={canonicalURL} />
+  <meta name="twitter:card" content="summary" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,400..500;1,6..72,400&display=swap"
+    rel="stylesheet"
+  />
+  <script is:inline>
+    (() => {
+      const saved = localStorage.getItem('ik-theme');
+      if (saved === 'dark' || saved === 'light') {
+        document.documentElement.dataset.theme = saved;
+      }
+    })();
+  </script>
 </head>
 <body>
   <a href="#main" class="skip">Skip to content</a>
-  <header class="site-header"><div class="shell nav">
-    <a class="brand" href={base+'/'}>IK<span>.</span></a>
-    <nav aria-label="Main navigation">{links.map(([label,url])=><a href={base+url} aria-current={Astro.url.pathname.replace(/\/$/,'')=== (base+url).replace(/\/$/,'')?'page':undefined}>{label}</a>)}</nav>
-    <button id="theme" type="button" aria-label="Toggle color theme">◐</button>
-  </div></header>
-  <main id="main" class="shell"><slot /></main>
-  <footer class="shell footer"><span>© {new Date().getFullYear()} Ibrahim Kabore</span><a href="https://github.com/MORAWA-dev">GitHub</a><a href="https://orcid.org/0009-0006-1008-5628">ORCID</a></footer>
+  <header class="site-header">
+    <div class="shell nav">
+      <a class="brand" href={withBase('/')}>Ibrahim Kabore<span aria-hidden="true">.</span></a>
+      <nav aria-label="Main navigation">
+        {links.map(([label, url]) => (
+          <a href={withBase(url)} aria-current={isActive(url) ? 'page' : undefined}>
+            {label}
+          </a>
+        ))}
+      </nav>
+      <button id="theme" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
+        ◐
+      </button>
+    </div>
+  </header>
+  <main id="main" class="shell">
+    <slot />
+  </main>
+  <footer class="shell footer">
+    <span>© {new Date().getFullYear()} Ibrahim Kabore · Geomatics, Remote Sensing &amp; GeoAI</span>
+    <a href="https://github.com/MORAWA-dev" rel="me">GitHub</a>
+    <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID</a>
+    <a href={withBase('/rss.xml')}>RSS</a>
+  </footer>
   <script is:inline>
-    const theme=document.getElementById('theme');
-    const preferred=localStorage.getItem('ik-theme');
-    if(preferred) document.documentElement.dataset.theme=preferred;
-    theme.addEventListener('click',()=>{const current=document.documentElement.dataset.theme || (matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light'); const next=current==='dark'?'light':'dark';document.documentElement.dataset.theme=next;localStorage.setItem('ik-theme',next);});
+    const themeBtn = document.getElementById('theme');
+    if (themeBtn) {
+      themeBtn.addEventListener('click', () => {
+        const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+        const next = current === 'dark' ? 'light' : 'dark';
+        document.documentElement.dataset.theme = next;
+        localStorage.setItem('ik-theme', next);
+      });
+    }
   </script>
 </body>
 </html>
