@@ -6,19 +6,19 @@
   object-fit: contain;
   background: #ffffff;
   border: 1px solid var(--line);
-  border-radius: 5px;
-  margin-bottom: 16px;
+  border-radius: 3px;
+  margin-bottom: 14px;
   padding: 4px;
 }
 
 .research-card h3 a {
-  color: var(--ink);
-  text-decoration: none;
+  color: var(--ink-strong);
+  border-bottom: none;
 }
 
 .research-card h3 a:hover {
   color: var(--accent);
-  text-decoration: underline;
+  border-bottom: 1px solid var(--accent);
 }
 
 .card-actions {
@@ -27,36 +27,56 @@
   display: flex;
   flex-wrap: wrap;
   gap: 14px;
-  font-size: 0.875rem;
+  font-size: 0.85rem;
   font-weight: 550;
 }
 
-/* Article reading layout with optional sticky TOC */
-.article-layout {
+/* ============================================================
+   Distill.pub CSS Grid Article Architecture
+   Tracks: [screen] -> [page] -> [body] (660px) -> [gutter]
+   ============================================================ */
+main.distill-main {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+}
+
+.d-article {
   display: grid;
-  grid-template-columns: minmax(0, 740px);
-  justify-content: center;
-  gap: 44px;
-  margin: 40px auto 80px;
+  grid-template-columns:
+    [screen-start] minmax(20px, 1fr)
+    [page-start] minmax(0, 150px)
+    [body-start] minmax(0, 680px)
+    [body-end] minmax(0, 180px)
+    [page-end] minmax(20px, 1fr)
+    [screen-end];
+  padding-top: 48px;
 }
 
-.article-layout.has-toc {
-  grid-template-columns: minmax(0, 720px) 220px;
-  justify-content: space-between;
-  align-items: start;
-}
-
-.article {
+.d-article > * {
+  grid-column: body-start / body-end;
   min-width: 0;
 }
 
+/* Distill layout width utilities */
+.d-article > .l-page,
+.d-article > figure.research-figure.wide {
+  grid-column: page-start / page-end;
+}
+
+.d-article > .l-screen,
+.d-article > .d-appendix {
+  grid-column: screen-start / screen-end;
+}
+
+/* Title & back link */
 .article-back {
   display: inline-block;
   font-family: var(--mono);
-  font-size: 0.8125rem;
+  font-size: 0.78rem;
   color: var(--muted);
-  text-decoration: none;
-  margin-bottom: 18px;
+  border-bottom: none;
+  margin-bottom: 14px;
 }
 
 .article-back:hover {
@@ -70,193 +90,255 @@
   margin-bottom: 12px;
 }
 
-.article h1 {
-  font-size: clamp(2rem, 4.4vw, 3.1rem);
+.d-title h1 {
+  font-family: var(--sans);
+  font-size: clamp(2rem, 4.2vw, 2.95rem);
+  font-weight: 700;
+  line-height: 1.1;
   margin: 8px 0 14px;
 }
 
-.article-meta {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  font-family: var(--mono);
-  font-size: 0.78rem;
+.d-title .lede {
+  font-size: 1.18rem;
+  line-height: 1.5;
   color: var(--muted);
-  margin: 18px 0 24px;
-  padding-bottom: 20px;
+  margin-bottom: 26px;
+}
+
+/* Distill-style horizontal metadata byline */
+.d-byline {
+  grid-column: page-start / page-end;
+  border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
+  padding: 16px 0;
+  margin: 8px 0 36px;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+  font-size: 0.84rem;
 }
 
-.article h2 {
-  font-family: var(--display);
-  font-weight: 450;
-  font-size: 1.7rem;
-  letter-spacing: -0.02em;
-  margin: 2.2rem 0 0.75rem;
-  scroll-margin-top: 24px;
+.d-byline h3 {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 4px;
 }
 
-.article h3 {
-  font-family: var(--display);
+.d-byline p,
+.d-byline a {
+  margin: 0;
+  color: var(--ink-strong);
   font-weight: 500;
-  font-size: 1.3rem;
-  margin: 1.6rem 0 0.5rem;
+}
+
+.d-byline .sub {
+  display: block;
+  color: var(--muted);
+  font-weight: 400;
+  font-size: 0.8rem;
+}
+
+/* Left-gutter Sticky TOC (Distill margin track) */
+.d-toc {
+  grid-column: page-start / body-start;
+  grid-row: 4 / span 6;
+  align-self: start;
+  position: sticky;
+  top: 28px;
+  padding-right: 28px;
+  font-size: 0.8rem;
+}
+
+.d-toc-title {
+  font-family: var(--mono);
+  font-size: 0.68rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  margin: 0 0 10px;
+}
+
+.d-toc ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.d-toc li {
+  margin: 6px 0;
+  line-height: 1.38;
+}
+
+.d-toc li.depth-3 {
+  padding-left: 10px;
+  font-size: 0.76rem;
+}
+
+.d-toc a {
+  color: var(--muted);
+  border-bottom: none;
+}
+
+.d-toc a:hover {
+  color: var(--accent);
+}
+
+/* Optional Distill right-margin aside */
+.d-article aside.l-margin {
+  grid-column: body-end / page-end;
+  padding-left: 24px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  align-self: start;
+}
+
+/* Body prose: crisp academic serif for long-form reading */
+.d-article > p,
+.d-article > ul,
+.d-article > ol,
+.d-article > blockquote {
+  font-family: var(--display);
+  font-size: 1.125rem;
+  line-height: 1.72;
+  color: var(--ink);
+}
+
+.d-article > p {
+  margin: 0 0 1.25rem;
+}
+
+.d-article > h2 {
+  font-family: var(--sans);
+  font-weight: 650;
+  color: var(--ink-strong);
+  font-size: 1.5rem;
+  letter-spacing: -0.015em;
+  margin: 2.3rem 0 0.85rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid var(--line);
   scroll-margin-top: 24px;
 }
 
-.article p,
-.article ul,
-.article ol {
-  max-width: 72ch;
+.d-article > h3 {
+  font-family: var(--sans);
+  font-weight: 650;
+  color: var(--ink-strong);
+  font-size: 1.18rem;
+  margin: 1.65rem 0 0.5rem;
+  scroll-margin-top: 24px;
 }
 
-.article li + li {
+.d-article li + li {
   margin-top: 6px;
 }
 
-.article blockquote {
-  margin: 1.6rem 0;
-  padding: 0.25rem 0 0.25rem 1.1rem;
+.d-article blockquote {
+  margin: 1.5rem 0;
+  padding: 0.2rem 0 0.2rem 1.1rem;
   border-left: 3px solid var(--accent);
   color: var(--muted);
 }
 
-.article table {
+.d-article table {
   width: 100%;
   border-collapse: collapse;
-  margin: 1.5rem 0;
-  font-size: 0.9375rem;
-  display: block;
-  overflow-x: auto;
+  margin: 1.6rem 0;
+  font-family: var(--sans);
+  font-size: 0.92rem;
 }
 
-.article th {
+.d-article th {
   font-family: var(--mono);
-  font-size: 0.78rem;
+  font-size: 0.72rem;
   text-transform: uppercase;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.05em;
   color: var(--muted);
   border-bottom: 2px solid var(--line);
 }
 
-.article td,
-.article th {
+.d-article td,
+.d-article th {
   padding: 10px 12px;
   border-bottom: 1px solid var(--line);
   text-align: left;
 }
 
-.article code {
+.d-article code {
   font-family: var(--mono);
-  font-size: 0.875em;
+  font-size: 0.84em;
   background: var(--soft);
-  padding: 2px 6px;
-  border-radius: 4px;
+  padding: 2px 5px;
+  border-radius: 3px;
 }
 
-.article pre {
+.d-article pre {
   background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 6px;
+  border-radius: 4px;
   padding: 14px 16px;
   overflow-x: auto;
-  font-size: 0.875rem;
+  font-size: 0.84rem;
 }
 
-.article pre code {
+.d-article pre code {
   background: transparent;
   padding: 0;
 }
 
-.article img {
-  max-width: 100%;
-  height: auto;
-}
-
-/* Figures: framed gently so white-background Matplotlib plots fit both modes */
+/* Figures */
 .research-figure {
-  margin: 2rem 0;
+  margin: 1.9rem 0;
   padding: 10px;
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-}
-
-:root[data-theme='dark'] .research-figure img {
   background: #ffffff;
+  border: 1px solid var(--line);
   border-radius: 4px;
 }
 
 .research-figure a {
   display: block;
+  border-bottom: none;
 }
 
 .research-figure img {
   display: block;
   width: 100%;
   height: auto;
-  border-radius: 4px;
 }
 
 .research-figure figcaption {
-  font-size: 0.875rem;
-  line-height: 1.55;
-  color: var(--muted);
+  font-family: var(--sans);
+  font-size: 0.84rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, 0.62);
   margin-top: 0.75rem;
   padding: 0 4px 2px;
 }
 
-/* Sticky Table of Contents */
-.toc {
-  position: sticky;
-  top: 28px;
-  border-left: 1px solid var(--line);
-  padding-left: 16px;
-  font-size: 0.84rem;
+/* Distill-style full-width tinted Appendix */
+.d-appendix {
+  margin-top: 3.5rem;
+  padding: 40px 0 56px;
+  background: var(--soft);
+  border-top: 1px solid var(--line);
 }
 
-.toc-title {
-  font-family: var(--mono);
-  font-size: 0.72rem;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--muted);
-  margin: 0 0 10px;
+.d-appendix-inner {
+  width: min(1010px, calc(100% - 40px));
+  margin: 0 auto;
+  display: grid;
+  gap: 32px;
 }
 
-.toc ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-
-.toc li {
-  margin: 7px 0;
-  line-height: 1.4;
-}
-
-.toc li.depth-3 {
-  padding-left: 12px;
-  font-size: 0.8rem;
-}
-
-.toc a {
-  color: var(--muted);
-  text-decoration: none;
-}
-
-.toc a:hover {
-  color: var(--accent);
-}
-
-/* Cite this note & BibTeX block */
 .cite-box {
-  margin-top: 2.5rem;
-  padding: 18px 20px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
+  border-radius: 4px;
+  padding: 18px 20px;
 }
 
 .cite-head {
@@ -269,35 +351,35 @@
 
 .cite-box pre {
   margin: 0;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   line-height: 1.5;
-}
-
-/* Related research at bottom of article */
-.related-section {
-  margin-top: 3rem;
-  padding-top: 2rem;
-  border-top: 1px solid var(--line);
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  padding: 12px;
+  overflow-x: auto;
 }
 
 .related-section h2 {
-  font-size: 1.45rem;
-  margin: 0 0 16px;
+  font-family: var(--sans);
+  font-size: 1.15rem;
+  font-weight: 650;
+  margin: 0 0 14px;
 }
 
 .related-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
 }
 
 .related-card {
   padding: 16px;
   background: var(--surface);
   border: 1px solid var(--line);
-  border-radius: 8px;
-  text-decoration: none;
-  color: var(--ink);
+  border-radius: 4px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink-strong);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -305,14 +387,13 @@
 
 .related-card:hover {
   border-color: var(--accent);
-  text-decoration: none;
 }
 
 .related-card strong {
-  font-family: var(--display);
-  font-weight: 450;
-  font-size: 1.12rem;
-  line-height: 1.25;
+  font-family: var(--sans);
+  font-weight: 600;
+  font-size: 1rem;
+  line-height: 1.3;
 }
 
 /* Publications list */
@@ -326,9 +407,10 @@
 }
 
 .pub-title {
-  font-family: var(--display);
-  font-size: 1.38rem;
-  font-weight: 450;
+  font-family: var(--sans);
+  font-size: 1.25rem;
+  font-weight: 650;
+  color: var(--ink-strong);
   line-height: 1.3;
   margin: 6px 0;
 }
@@ -344,20 +426,18 @@
   display: inline-flex;
   align-items: center;
   font-family: var(--mono);
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   padding: 4px 10px;
-  border-radius: 5px;
+  border-radius: 3px;
   border: 1px solid var(--line);
   background: var(--surface);
-  color: var(--ink);
-  text-decoration: none;
+  color: var(--ink-strong);
   cursor: pointer;
 }
 
 .pub-btn:hover {
   border-color: var(--accent);
   color: var(--accent);
-  text-decoration: none;
 }
 
 .pub-details {
@@ -365,8 +445,8 @@
   padding: 12px 14px;
   background: var(--soft);
   border: 1px solid var(--line);
-  border-radius: 6px;
-  font-size: 0.875rem;
+  border-radius: 4px;
+  font-size: 0.85rem;
 }
 
 .pub-details pre {
@@ -376,22 +456,43 @@
   font-size: 0.78rem;
 }
 
-@media (max-width: 1000px) {
-  .article-layout.has-toc {
-    grid-template-columns: minmax(0, 740px);
-    justify-content: center;
+@media (max-width: 1080px) {
+  .d-article {
+    grid-template-columns:
+      [screen-start] 20px
+      [page-start body-start] minmax(0, 1fr)
+      [body-end page-end] 20px
+      [screen-end];
   }
-  .toc {
+  .d-article > *,
+  .d-article > .l-page,
+  .d-article > figure.research-figure.wide,
+  .d-byline {
+    max-width: 760px;
+    width: 100%;
+    justify-self: center;
+  }
+  .d-toc {
+    grid-column: body-start / body-end;
+    grid-row: auto;
     position: static;
-    border-left: none;
-    border-top: 1px solid var(--line);
-    border-bottom: 1px solid var(--line);
     padding: 14px 0;
-    order: -1;
+    margin-bottom: 20px;
+    border-bottom: 1px solid var(--line);
+  }
+  .d-article aside.l-margin {
+    grid-column: body-start / body-end;
+    padding-left: 0;
+    border-left: 2px solid var(--line);
+    padding: 4px 0 4px 12px;
+    margin-bottom: 1rem;
   }
 }
 
 @media (max-width: 720px) {
+  .d-byline {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
   .related-grid {
     grid-template-columns: 1fr;
   }

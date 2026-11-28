@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects } from '../data';
+import { projects, noteThumbnails } from '../data';
 import { getCollection } from 'astro:content';
 import { withBase, formatDate, estimateReadingTime } from '../utils/site';
 
@@ -51,39 +51,49 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   <section class="section">
     <div class="section-head">
       <div>
-        <h2>Selected studies</h2>
-        <p class="small">Experiments across optical, radar, gravimetric, and hyperspectral Earth observation.</p>
+        <h2>Research notes</h2>
+        <p class="small">Visual research essays on Earth observation experiments, methods, and empirical limits.</p>
       </div>
-      <a href={withBase('/projects/')}>All studies →</a>
+      <a href={withBase('/notes/')}>Browse all {posts.length} notes →</a>
     </div>
-    <div class="grid">
-      {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
+    <div class="postlist">
+      {posts.map((post) => {
+        const thumb = noteThumbnails[post.id];
+        return (
+          <article class:list={['postitem', { 'no-thumb': !thumb }]}>
+            {thumb && (
+              <a class="postitem-thumb" href={withBase(`/notes/${post.id}/`)}>
+                <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
+              </a>
+            )}
+            <div>
+              <div class="postitem-meta">
+                <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
+                <span class="small mono">
+                  {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
+                </span>
+              </div>
+              <h3>
+                <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
+              </h3>
+              <p>{post.data.description}</p>
+            </div>
+          </article>
+        );
+      })}
     </div>
   </section>
 
   <section class="section">
     <div class="section-head">
       <div>
-        <h2>Research notes</h2>
-        <p class="small">Technical write-ups on methods, empirical limits, and spatial validation.</p>
+        <h2>Selected studies</h2>
+        <p class="small">Benchmarks across gravimetric, optical-radar, and digital soil mapping pipelines.</p>
       </div>
-      <a href={withBase('/notes/')}>Browse all {posts.length} notes →</a>
+      <a href={withBase('/projects/')}>All studies →</a>
     </div>
-    <div class="postlist">
-      {posts.map((post) => (
-        <article class="postitem">
-          <div class="postitem-meta">
-            <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
-            <span class="small mono">
-              {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
-            </span>
-          </div>
-          <h3>
-            <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
-          </h3>
-          <p>{post.data.description}</p>
-        </article>
-      ))}
+    <div class="grid">
+      {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 </Base>

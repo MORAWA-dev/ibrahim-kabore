@@ -1,5 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
+import { noteThumbnails } from '../../data';
 import { getCollection } from 'astro:content';
 import { withBase, formatDate, estimateReadingTime } from '../../utils/site';
 
@@ -16,7 +17,7 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
     <p class="kicker">Technical writing</p>
     <h1>Research notes</h1>
     <p class="lede">
-      Notes on remote sensing experiments, spatial validation, and what empirical benchmarks actually establish.
+      Visual research essays on remote sensing experiments, spatial validation, and what empirical benchmarks establish.
     </p>
   </div>
 
@@ -45,24 +46,34 @@ const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
   </div>
 
   <div class="postlist">
-    {posts.map((post) => (
-      <article
-        class="postitem"
-        data-post
-        data-tags={JSON.stringify(post.data.tags)}
-      >
-        <div class="postitem-meta">
-          <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
-          <span class="small mono">
-            {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
-          </span>
-        </div>
-        <h2>
-          <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
-        </h2>
-        <p>{post.data.description}</p>
-      </article>
-    ))}
+    {posts.map((post) => {
+      const thumb = noteThumbnails[post.id];
+      return (
+        <article
+          class:list={['postitem', { 'no-thumb': !thumb }]}
+          data-post
+          data-tags={JSON.stringify(post.data.tags)}
+        >
+          {thumb && (
+            <a class="postitem-thumb" href={withBase(`/notes/${post.id}/`)}>
+              <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
+            </a>
+          )}
+          <div>
+            <div class="postitem-meta">
+              <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
+              <span class="small mono">
+                {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
+              </span>
+            </div>
+            <h2>
+              <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+          </div>
+        </article>
+      );
+    })}
   </div>
 
   <p id="empty" class="small" hidden>No matching research notes.</p>

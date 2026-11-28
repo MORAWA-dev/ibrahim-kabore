@@ -163,6 +163,33 @@ export const publications: PublicationEntry[] = [
   },
 ];
 
+export const noteThumbnails: Record<string, { src: string; alt: string }> = {
+  'terramind-geographic-generalization': {
+    src: '/images/terramind/06_segmentation_comparison.png',
+    alt: 'TerraMind and U-Net crop segmentation comparison on PASTIS-R',
+  },
+  'grace-upper-indus-water-storage': {
+    src: 'https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/qgis/upper_indus_elevation_map.png',
+    alt: 'Upper Indus elevation and nested HydroBASINS watershed boundaries',
+  },
+  'prithvi-burn-scars': {
+    src: '/images/prithvi/04_segmentation_comparison.png',
+    alt: 'Burned-area predictions comparing U-Net, frozen Prithvi and partial fine-tuning',
+  },
+  'enmap-crop-spectra': {
+    src: '/images/enmap/02_crop_spectra.png',
+    alt: 'EnMAP hyperspectral crop reflectance profiles',
+  },
+  'lucas-soc': {
+    src: '/images/lucas/04_aggregate_observed_predicted.png',
+    alt: 'Observed versus predicted soil organic carbon across concentration bins',
+  },
+  'spatial-validation': {
+    src: '/images/terramind/02_frozen_regions.png',
+    alt: 'Geographically separated training, validation and test regions',
+  },
+};
+
 export const researchDirections = [
   {
     title: 'Digital soil mapping',

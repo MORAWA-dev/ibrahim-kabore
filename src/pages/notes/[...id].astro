@@ -42,9 +42,14 @@ const related = allPosts
   .slice(0, 3)
   .map((item) => item.post);
 ---
-<Base title={post.data.title} description={post.data.description} ogType="article">
-  <div class:list={['article-layout', { 'has-toc': tocHeadings.length >= 2 }]}>
-    <article class="article">
+<Base
+  title={post.data.title}
+  description={post.data.description}
+  ogType="article"
+  fullBleed={true}
+>
+  <article class="d-article">
+    <header class="d-title">
       <a class="article-back" href={withBase('/notes/')}>← All research notes</a>
 
       <div class="article-tags">
@@ -57,54 +62,38 @@ const related = allPosts
 
       <h1>{post.data.title}</h1>
       <p class="lede">{post.data.description}</p>
+    </header>
 
-      <div class="article-meta">
-        <span>Ibrahim Kabore</span>
-        <span>·</span>
+    <section class="d-byline" aria-label="Article metadata">
+      <div>
+        <h3>Author</h3>
+        <a href={withBase('/about/')}>Ibrahim Kabore</a>
+        <span class="sub">Geomatics &amp; GeoAI</span>
+      </div>
+      <div>
+        <h3>Affiliation</h3>
+        <p>USMS Beni Mellal</p>
+        <span class="sub">MSc Remote Sensing</span>
+      </div>
+      <div>
+        <h3>Published</h3>
         <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        <span>·</span>
-        <span>{readMinutes} min read</span>
-        <span>·</span>
-        <span>{post.data.kind}</span>
-        {post.data.repo && (
-          <>
-            <span>·</span>
-            <a href={post.data.repo}>Code &amp; data ↗</a>
-          </>
+        <span class="sub">{readMinutes} min read</span>
+      </div>
+      <div>
+        <h3>Format</h3>
+        <p>{post.data.kind}</p>
+        {post.data.repo ? (
+          <a class="sub" href={post.data.repo}>Code &amp; data ↗</a>
+        ) : (
+          <span class="sub">Research note</span>
         )}
       </div>
-
-      <Content />
-
-      <section class="cite-box" aria-label="Citation">
-        <div class="cite-head">
-          <span class="kicker">Cite this note</span>
-          <button class="pub-btn" type="button" id="copy-note-bib">
-            Copy BibTeX
-          </button>
-        </div>
-        <pre><code id="note-bibtex">{bibtex}</code></pre>
-      </section>
-
-      {related.length > 0 && (
-        <section class="related-section" aria-label="Related notes">
-          <h2>More research notes</h2>
-          <div class="related-grid">
-            {related.map((item) => (
-              <a class="related-card" href={withBase(`/notes/${item.id}/`)}>
-                <span class="tag">{item.data.tags.slice(0, 2).join(' · ')}</span>
-                <strong>{item.data.title}</strong>
-                <span class="small mono">{formatDate(item.data.date)}</span>
-              </a>
-            ))}
-          </div>
-        </section>
-      )}
-    </article>
+    </section>
 
     {tocHeadings.length >= 2 && (
-      <aside class="toc" aria-label="Table of contents">
-        <p class="toc-title">On this page</p>
+      <aside class="d-toc" aria-label="Table of contents">
+        <p class="d-toc-title">Contents</p>
         <ul>
           {tocHeadings.map((heading) => (
             <li class={`depth-${heading.depth}`}>
@@ -114,7 +103,38 @@ const related = allPosts
         </ul>
       </aside>
     )}
-  </div>
+
+    <Content />
+
+    <footer class="d-appendix">
+      <div class="d-appendix-inner">
+        <section class="cite-box" aria-label="Citation">
+          <div class="cite-head">
+            <span class="kicker">Citation &amp; BibTeX</span>
+            <button class="pub-btn" type="button" id="copy-note-bib">
+              Copy BibTeX
+            </button>
+          </div>
+          <pre><code id="note-bibtex">{bibtex}</code></pre>
+        </section>
+
+        {related.length > 0 && (
+          <section class="related-section" aria-label="Related notes">
+            <h2>More research notes</h2>
+            <div class="related-grid">
+              {related.map((item) => (
+                <a class="related-card" href={withBase(`/notes/${item.id}/`)}>
+                  <span class="tag">{item.data.tags.slice(0, 2).join(' · ')}</span>
+                  <strong>{item.data.title}</strong>
+                  <span class="small mono">{formatDate(item.data.date)}</span>
+                </a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+    </footer>
+  </article>
 
   <script is:inline>
     const copyBtn = document.getElementById('copy-note-bib');
