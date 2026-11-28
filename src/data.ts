@@ -30,6 +30,25 @@ export interface PublicationEntry {
 
 export const projects: ProjectStudy[] = [
   {
+    name: 'CYGNSS forest drought indicators',
+    area: 'GNSS-R · tropical forests',
+    status: 'Completed pilot',
+    datasets: [
+      'CYGNSS L1 v3.2 (2,304 granules)',
+      'WorldCover 2021',
+      'MODIS NDVI/EVI/LAI',
+      'CHIRPS & ERA5-Land',
+    ],
+    description:
+      'Processed 2,304 NASA CYGNSS L1 granules and combined geometry-adjusted reflectivity with optical and climate anomalies across the southern Amazon (2019–2024).',
+    result: '308,920 QA-passing observations; no consistent incremental EVI prediction gain.',
+    note: 'Matched temporal and spatial-temporal holdouts; no independent canopy water validation.',
+    image: '/images/cygnss/southern_amazon_cygnss.png',
+    imageAlt: 'QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023',
+    noteSlug: 'cygnss-forest-drought',
+    repo: 'https://github.com/MORAWA-dev/cygnss-forest-drought-monitoring',
+  },
+  {
     name: 'Upper Indus water storage',
     area: 'Satellite gravimetry · hydrology',
     status: 'Technical report',
@@ -133,6 +152,27 @@ export const publications: PublicationEntry[] = [
 }`,
   },
   {
+    id: 'cygnss-drought-2026',
+    kind: 'Reproducible pilot',
+    title:
+      'What does CYGNSS reflectivity tell us about forest drought? A six-year Southern Amazon pilot',
+    authors: 'Ibrahim Kabore',
+    venue: 'Open research repository and sensitivity study',
+    year: 2026,
+    datasets: 'NASA CYGNSS L1 v3.2 (2,304 granules), WorldCover 2021, MODIS NDVI/EVI/LAI, CHIRPS, ERA5-Land',
+    summary:
+      'Quality-screened 308,920 GNSS-R observations across 89 forested grid cells in the southern Amazon (2019–2024), testing geometry-adjusted reflectivity for next-month EVI anomaly forecasting under matched temporal and spatial-temporal holdouts.',
+    noteSlug: 'cygnss-forest-drought',
+    repo: 'https://github.com/MORAWA-dev/cygnss-forest-drought-monitoring',
+    bibtex: `@misc{kabore2026cygnss,
+  author       = {Kabore, Ibrahim},
+  title        = {What does CYGNSS reflectivity tell us about forest drought?},
+  year         = {2026},
+  howpublished = {\\url{https://github.com/MORAWA-dev/cygnss-forest-drought-monitoring}},
+  note         = {Six-year Southern Amazon GNSS-R sensitivity study}
+}`,
+  },
+  {
     id: 'grace-indus-2026',
     kind: 'Technical report',
     title:
@@ -232,6 +272,10 @@ export const publications: PublicationEntry[] = [
 ];
 
 export const noteThumbnails: Record<string, { src: string; alt: string }> = {
+  'cygnss-forest-drought': {
+    src: '/images/cygnss/southern_amazon_cygnss.png',
+    alt: 'QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023',
+  },
   'terramind-geographic-generalization': {
     src: '/images/terramind/06_segmentation_comparison.png',
     alt: 'TerraMind and U-Net crop segmentation comparison on PASTIS-R',

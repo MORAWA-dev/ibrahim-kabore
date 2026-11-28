@@ -1,0 +1,64 @@
+---
+title: "What does CYGNSS reflectivity tell us about forest drought?"
+description: "A six-year Southern Amazon pilot, from Level-1 GNSS-R observations to a matched spatial and temporal model evaluation."
+date: 2026-11-28
+kind: "Experiment"
+datasets: ["CYGNSS L1 v3.2 (2,304 granules)", "WorldCover 2021", "MODIS NDVI/EVI/LAI", "CHIRPS & ERA5-Land"]
+repo: "https://github.com/MORAWA-dev/cygnss-forest-drought-monitoring"
+tags: ["GNSS-R", "Forest drought", "Spatial validation"]
+---
+
+## 1. Research question
+
+Does spaceborne GNSS-Reflectometry (GNSS-R) peak reflectivity offer additional predictive signal for forecasting optical vegetation anomalies in tropical forests beyond standard optical and climate indicators?
+
+## 2. Study area and datasets
+
+The study spans the southern Amazon (2019–2024), focusing on the August–November 2023 drought window across 89 grid cells identified via WorldCover 2021 with at least 80% tree cover:
+- **NASA CYGNSS L1 v3.2:** 2,304 NetCDF granules across 576 sampled days. Quality screening retained 308,920 of 1,742,341 observations after filtering radio-frequency interference, land quality, nearby water, signal-to-noise ratio, and incidence angle.
+- **Auxiliary optical and climate products:** MODIS NDVI, EVI, and LAI, CHIRPS precipitation, and ERA5-Land variables. No SMAP measurement survived the strict retrieval screening.
+
+## 3. Methodology
+
+An initial two-dates-per-month sampling yielded only 565 valid forest cell-months; expanding to eight dates per month increased coverage to 4,187 valid cell-months without relaxing quality screening. Reflectivity was empirically adjusted for incidence angle and spacecraft effects using historical training blocks only, then aggregated into monthly medians requiring minimum observation support.
+
+Ridge and Random Forest models were compared with and without CYGNSS reflectivity on identical samples: 771 training rows, 284 temporal test rows, and 136 joint spatial-temporal test rows, predicting next-month EVI anomalies against the 2019–2022 climatology.
+
+## 4. Scientific figures and maps
+
+<figure class="research-figure wide">
+  <a href="/images/cygnss/01_expanded_geometry.png"><img src="/images/cygnss/01_expanded_geometry.png" alt="Quality-screened CYGNSS specular points and reflectivity versus incidence angle" loading="lazy"></a>
+  <figcaption>Quality-screened observations across the study area and angular distribution.</figcaption>
+</figure>
+
+<figure class="research-figure wide">
+  <a href="/images/cygnss/03_geometry_adjustment.png"><img src="/images/cygnss/03_geometry_adjustment.png" alt="Reflectivity versus incidence angle before and after empirical correction" loading="lazy"></a>
+  <figcaption>Empirical geometry adjustment; reflectivity variability remains after correction.</figcaption>
+</figure>
+
+<figure class="research-figure wide">
+  <a href="/images/cygnss/03_monthly_anomalies.png"><img src="/images/cygnss/03_monthly_anomalies.png" alt="Monthly reflectivity, EVI, precipitation and VPD proxy anomalies with cell counts" loading="lazy"></a>
+  <figcaption>Monthly anomalies against 2019–2022 climatology. Available cells vary with time.</figcaption>
+</figure>
+
+<figure class="research-figure wide">
+  <a href="/images/cygnss/04_model_comparison.png"><img src="/images/cygnss/04_model_comparison.png" alt="Matched comparison of baseline, Ridge and Random Forest prediction errors" loading="lazy"></a>
+  <figcaption>Matched evaluation does not demonstrate a consistent predictive gain from GNSS-R.</figcaption>
+</figure>
+
+<figure class="research-figure wide">
+  <a href="/images/cygnss/southern_amazon_cygnss.png"><img src="/images/cygnss/southern_amazon_cygnss.png" alt="QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023" loading="lazy"></a>
+  <figcaption>Event-period reflectivity is spatially heterogeneous; grey cells indicate insufficient support.</figcaption>
+</figure>
+
+## 5. Results
+
+Conventional Ridge performed best among tested configurations (RMSE 0.028055 temporally and 0.026479 jointly). Adding CYGNSS reflectivity did not improve temporal RMSE. Random Forest gained 0.000272 EVI units on the joint spatial-temporal test, though uncertainty could not be estimated reliably with only three held-out spatial blocks. All tested models had negative R².
+
+## 6. Limitations
+
+This is an independent sensitivity experiment, not a retrieval of canopy water content. Reflectivity responds simultaneously to soil moisture, surface roughness, vegetation attenuation, and viewing geometry, while optical EVI is not field-measured canopy water content. Results are specific to this design, target, and region; testing physical sensitivity against independent measurements remains the natural next step.
+
+## 7. Reproducible code and references
+
+- **Code, results, and QGIS project:** [github.com/MORAWA-dev/cygnss-forest-drought-monitoring](https://github.com/MORAWA-dev/cygnss-forest-drought-monitoring)
