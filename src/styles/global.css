@@ -263,18 +263,26 @@ h1 {
 
 .identity-block {
   display: flex;
-  gap: 16px;
+  gap: 20px;
   align-items: center;
-  margin-bottom: 18px;
+  margin-bottom: 20px;
 }
 
 .identity-avatar {
-  width: 72px;
-  height: 72px;
-  border-radius: 6px;
+  width: 108px;
+  height: 108px;
+  border-radius: 50%;
   object-fit: cover;
-  border: 1px solid var(--line);
+  border: 2px solid var(--line);
+  box-shadow: 0 2px 10px rgba(0, 66, 118, 0.08);
   flex-shrink: 0;
+}
+
+@media (max-width: 560px) {
+  .identity-avatar {
+    width: 84px;
+    height: 84px;
+  }
 }
 
 .identity-meta h1 {
