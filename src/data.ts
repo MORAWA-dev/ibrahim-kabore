@@ -2,6 +2,7 @@ export interface ProjectStudy {
   name: string;
   area: string;
   status: string;
+  datasets: string[];
   description: string;
   result: string;
   note: string;
@@ -20,6 +21,7 @@ export interface PublicationEntry {
   authors: string;
   venue: string;
   year: number;
+  datasets: string;
   summary: string;
   noteSlug?: string;
   repo?: string;
@@ -31,9 +33,10 @@ export const projects: ProjectStudy[] = [
     name: 'Upper Indus water storage',
     area: 'Satellite gravimetry · hydrology',
     status: 'Technical report',
+    datasets: ['GRACE/GRACE-FO RL06.3Mv04', 'ERA5-Land', 'MODIS MOD10A1', 'HydroBASINS v1'],
     description:
-      'Integrated GRACE/GRACE-FO, ERA5-Land and MODIS across nested Indus catchments (2003–2023).',
-    result: 'Upper Indus TWS trend −7.62 mm/year; snow correlation r = 0.271.',
+      'Integrated satellite gravimetry, climate reanalysis, and snow cover across nested Indus catchments (2003–2023).',
+    result: 'Upper Indus TWS trend −7.62 mm/year (−0.762 cm/yr); snow r = 0.271.',
     note: '210 observed GRACE months; coarse mascon resolution; exploratory associations.',
     image:
       'https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/qgis/upper_indus_elevation_map.png',
@@ -45,8 +48,9 @@ export const projects: ProjectStudy[] = [
     name: 'TerraMind crop mapping',
     area: 'Foundation models · agriculture',
     status: 'Completed pilot',
+    datasets: ['PASTIS-R (400 patches)', 'Sentinel-2', 'Sentinel-1 SAR'],
     description:
-      'Six optical, radar and fusion configurations evaluated on geographically separated PASTIS-R patches.',
+      'Six optical, radar, and fusion configurations evaluated on geographically separated PASTIS-R patches.',
     result: '18.59% crop macro-F1; +5.66 pp versus fusion U-Net.',
     note: 'Single southern-region holdout; limited absolute performance.',
     image: '/images/terramind/06_segmentation_comparison.png',
@@ -57,6 +61,7 @@ export const projects: ProjectStudy[] = [
     name: 'LUCAS soil organic carbon',
     area: 'Digital soil mapping · regression',
     status: 'Completed pilot',
+    datasets: ['LUCAS Topsoil (Spain, 533 samples)', 'Satellite embeddings', 'Optical & terrain covariates'],
     description:
       'Compared satellite embeddings and conventional spectral predictors with spatially buffered validation in Spain.',
     result: '8.07 g/kg held-out RMSE; R² = 0.071.',
@@ -69,9 +74,10 @@ export const projects: ProjectStudy[] = [
     name: 'Prithvi burn scar segmentation',
     area: 'Wildfire · semantic segmentation',
     status: 'Completed pilot',
+    datasets: ['HLS burn-scar chips (804 total, 100 km block split)'],
     description:
       'Compared U-Net with frozen and partially fine-tuned Prithvi on geographically held-out HLS chips.',
-    result: '0.822 burned-class IoU for partial fine-tuning.',
+    result: '0.8221 burned-class IoU (0.9024 F1) for partial fine-tuning.',
     note: '163 test chips; model comparison on a frozen geographic split.',
     image: '/images/prithvi/04_segmentation_comparison.png',
     imageAlt: 'HLS RGB scenes, reference burn masks and segmentation predictions',
@@ -81,10 +87,11 @@ export const projects: ProjectStudy[] = [
     name: 'EnMAP hyperspectral crops',
     area: 'Hyperspectral · crop classification',
     status: 'Completed pilot',
+    datasets: ['EnMAP L2A (180/224 bands, Groningen)', 'Dutch crop-register parcels'],
     description:
       'Evaluated spectral representations for parcel-level crop mapping on spatially held-out blocks.',
     result: '+0.0267 macro-F1 in the paired comparison.',
-    note: '28 test blocks; result pertains to the experimental comparison.',
+    note: '28 test blocks; single-scene experiment without cross-season transfer.',
     image: '/images/enmap/04_parcel_maps.png',
     imageAlt: 'Reference crop labels, predicted parcel maps and correctness over Groningen',
     noteSlug: 'enmap-crop-spectra',
@@ -93,11 +100,12 @@ export const projects: ProjectStudy[] = [
     name: 'MSc soil spectroscopy',
     area: 'Vis–NIR · soil organic matter',
     status: "Master's research",
+    datasets: ['Moroccan & Mediterranean Vis–NIR soil spectral libraries'],
     description:
       'Investigated spectral harmonization between Moroccan and Mediterranean soil libraries and assessed predictive uncertainty.',
     result: 'Ben-Dor correction did not improve prediction.',
     note: 'Thesis research; manuscript in preparation (no publication claim is made).',
-    href: '/publications/#msc-thesis',
+    href: '/research/#msc-thesis',
     actionLabel: 'Read thesis summary',
   },
 ];
@@ -112,6 +120,7 @@ export const publications: PublicationEntry[] = [
     venue:
       'MSc Thesis, Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco (Manuscript in preparation)',
     year: 2025,
+    datasets: 'Moroccan and Mediterranean Vis–NIR soil spectral libraries',
     summary:
       'Evaluated cross-library spectral harmonization (including Ben-Dor internal soil standard correction), regression models, and prediction uncertainty for soil organic matter estimation. Observed that Ben-Dor correction did not improve cross-library predictive accuracy.',
     bibtex: `@mastersthesis{kabore2025visnir,
@@ -129,8 +138,9 @@ export const publications: PublicationEntry[] = [
     title:
       'Water storage decline in the Upper Indus Basin: GRACE/GRACE-FO gravimetry and hydroclimatic anomalies (2003–2023)',
     authors: 'Ibrahim Kabore',
-    venue: 'Open research repository & technical note',
+    venue: 'Open research repository and technical note',
     year: 2026,
+    datasets: 'NASA JPL GRACE/GRACE-FO CRI RL06.3Mv04, ERA5-Land, MODIS MOD10A1 v6.1, HydroBASINS level 7',
     summary:
       'Calendar-month fixed-effects regression with Bartlett HAC confidence intervals across nested HydroBASINS domains. Reports significant TWS decline (−0.762 cm/yr in Upper Indus; −0.939 cm/yr full basin) and exploratory snow-anomaly associations.',
     noteSlug: 'grace-upper-indus-water-storage',
@@ -151,12 +161,70 @@ export const publications: PublicationEntry[] = [
     authors: 'Ibrahim Kabore',
     venue: 'Technical research note (spatial holdout pilot)',
     year: 2026,
+    datasets: 'PASTIS-R (400 patches; Sentinel-1 & Sentinel-2 seasonal composites)',
     summary:
       'Matched Sentinel-1, Sentinel-2, and fusion benchmark comparing compact U-Nets and frozen TerraMind encoders across a 12 km geographically separated holdout in France.',
     noteSlug: 'terramind-geographic-generalization',
     bibtex: `@misc{kabore2026terramind,
   author = {Kabore, Ibrahim},
   title  = {Can TerraMind generalize across geographic regions?},
+  year   = {2026},
+  note   = {Technical research note}
+}`,
+  },
+  {
+    id: 'prithvi-burn-2026',
+    kind: 'Reproducible pilot',
+    title:
+      'How much does fine-tuning Prithvi improve burned-area mapping on HLS imagery?',
+    authors: 'Ibrahim Kabore',
+    venue: 'Technical research note (100 km block holdout)',
+    year: 2026,
+    datasets: 'Harmonized Landsat Sentinel-2 (HLS) burn-scar chips (485 train / 118 val / 163 test)',
+    summary:
+      'Evaluated U-Net, frozen Prithvi features, and partial fine-tuning on geographically held-out HLS chips, measuring +0.77 pp IoU gain over frozen features alongside shared missed-burn failure cases.',
+    noteSlug: 'prithvi-burn-scars',
+    bibtex: `@misc{kabore2026prithvi,
+  author = {Kabore, Ibrahim},
+  title  = {How much does fine-tuning Prithvi improve burned-area mapping?},
+  year   = {2026},
+  note   = {Technical research note}
+}`,
+  },
+  {
+    id: 'lucas-soc-2026',
+    kind: 'Reproducible pilot',
+    title:
+      'Predicting soil organic carbon from satellite embeddings: uncertainty on Spanish LUCAS croplands',
+    authors: 'Ibrahim Kabore',
+    venue: 'Technical research note (spatially buffered pilot)',
+    year: 2026,
+    datasets: 'LUCAS Topsoil Spain (533 eligible cropland samples), optical, environmental & satellite embeddings',
+    summary:
+      'Spatial cross-validation comparing CatBoost with satellite embeddings against bare-soil predictors (8.07 g/kg RMSE; R² = 0.071), documenting underestimation and interval under-coverage at high SOC concentrations.',
+    noteSlug: 'lucas-soc',
+    bibtex: `@misc{kabore2026lucassoc,
+  author = {Kabore, Ibrahim},
+  title  = {Predicting soil organic carbon from satellite embeddings},
+  year   = {2026},
+  note   = {Technical research note}
+}`,
+  },
+  {
+    id: 'enmap-crops-2026',
+    kind: 'Reproducible pilot',
+    title:
+      'Exploring crop discrimination with EnMAP imaging spectroscopy over Groningen',
+    authors: 'Ibrahim Kabore',
+    venue: 'Technical research note (single-scene parcel holdout)',
+    year: 2026,
+    datasets: 'EnMAP hyperspectral imagery (180/224 screened bands) and Dutch crop-register parcels',
+    summary:
+      'Parcel-level spectral classification across seven crop groups using spatially buffered test blocks (+0.0267 macro-F1 paired comparison).',
+    noteSlug: 'enmap-crop-spectra',
+    bibtex: `@misc{kabore2026enmap,
+  author = {Kabore, Ibrahim},
+  title  = {Exploring crop discrimination with EnMAP imaging spectroscopy},
   year   = {2026},
   note   = {Technical research note}
 }`,

@@ -578,3 +578,61 @@ h1 {
     margin-left: auto;
   }
 }
+
+/* Academic CV & Print styling */
+.cv-section {
+  padding: 28px 0;
+  border-top: 1px solid var(--line);
+}
+
+.cv-row {
+  display: grid;
+  grid-template-columns: 170px minmax(0, 1fr);
+  gap: 20px;
+  padding: 12px 0;
+}
+
+.cv-row + .cv-row {
+  border-top: 1px dashed var(--line);
+}
+
+.cv-date {
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  color: var(--muted);
+}
+
+.dataset-line {
+  font-family: var(--mono);
+  font-size: 0.74rem;
+  color: var(--muted);
+  margin: 6px 0;
+}
+
+@media (max-width: 680px) {
+  .cv-row {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+}
+
+@media print {
+  .site-header,
+  .footer,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+  }
+  .shell {
+    width: 100%;
+    max-width: none;
+  }
+  a {
+    color: #000000;
+    border-bottom: none;
+  }
+}

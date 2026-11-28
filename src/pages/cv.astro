@@ -1,0 +1,98 @@
+---
+import Base from '../layouts/Base.astro';
+import { publications } from '../data';
+import { withBase } from '../utils/site';
+---
+<Base
+  title="CV"
+  description="Academic Curriculum Vitae of Ibrahim Kabore: education, MSc thesis, research studies, and technical methods."
+>
+  <div class="pagehead">
+    <p class="kicker">Curriculum Vitae</p>
+    <h1>Ibrahim Kabore</h1>
+    <p class="lede">
+      Geomatics, Remote Sensing &amp; GeoAI Researcher · Beni Mellal, Morocco
+    </p>
+    <div class="buttons no-print">
+      <button class="button" type="button" onclick="window.print()">
+        Save / Print CV (PDF)
+      </button>
+      <a class="button secondary" href="https://orcid.org/0009-0006-1008-5628">
+        ORCID ↗
+      </a>
+      <a class="button secondary" href="https://github.com/MORAWA-dev">
+        GitHub ↗
+      </a>
+    </div>
+  </div>
+
+  <section class="cv-section">
+    <h2>Education</h2>
+    <div class="cv-row">
+      <span class="cv-date">MSc (2025)</span>
+      <div>
+        <strong>MSc in Geomatics and Remote Sensing</strong><br />
+        Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.<br />
+        <span class="small">
+          Thesis: Harmonization of Moroccan and Mediterranean Vis–NIR soil spectral libraries for
+          soil organic matter prediction (manuscript in preparation).
+        </span>
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Research &amp; Technical Studies</h2>
+    {publications.map((pub) => (
+      <div class="cv-row">
+        <span class="cv-date">{pub.year} · {pub.kind}</span>
+        <div>
+          <strong>{pub.title}</strong><br />
+          <span class="small">{pub.summary}</span>
+          <div class="small mono" style="margin-top: 4px;">
+            {pub.noteSlug && <a href={withBase(`/blog/${pub.noteSlug}/`)}>Study write-up</a>}
+            {pub.noteSlug && pub.repo && ' · '}
+            {pub.repo && <a href={pub.repo}>Repository</a>}
+          </div>
+        </div>
+      </div>
+    ))}
+  </section>
+
+  <section class="cv-section">
+    <h2>Technical Skills &amp; Methods</h2>
+    <div class="cv-row">
+      <span class="cv-date">Earth Observation</span>
+      <div>
+        Sentinel-1 SAR, Sentinel-2, Harmonized Landsat Sentinel-2 (HLS), EnMAP hyperspectral,
+        GRACE/GRACE-FO gravimetry, MODIS, ERA5-Land, HydroBASINS, Google Earth Engine, QGIS.
+      </div>
+    </div>
+    <div class="cv-row">
+      <span class="cv-date">GeoAI &amp; ML</span>
+      <div>
+        PyTorch, geospatial foundation models (TerraMind, Prithvi), Vis–NIR soil spectroscopy,
+        CatBoost, spatial regression, SHAP interpretation.
+      </div>
+    </div>
+    <div class="cv-row">
+      <span class="cv-date">Validation &amp; Stats</span>
+      <div>
+        Python, R, spatial block cross-validation, regional geographic holdouts, paired spatial
+        block-bootstrap confidence intervals, Bartlett HAC time-series covariance.
+      </div>
+    </div>
+  </section>
+
+  <section class="cv-section">
+    <h2>Academic Profiles &amp; Documents</h2>
+    <div class="cv-row">
+      <span class="cv-date">Identifiers</span>
+      <div>
+        <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID: 0009-0006-1008-5628</a><br />
+        <a href="https://github.com/MORAWA-dev" rel="me">GitHub: github.com/MORAWA-dev</a><br />
+        <a href={withBase('/rss.xml')}>Research Blog RSS Feed</a>
+      </div>
+    </div>
+  </section>
+</Base>

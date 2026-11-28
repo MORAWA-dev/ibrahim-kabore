@@ -1,153 +1,24 @@
 ---
-import Base from '../../layouts/Base.astro';
-import 'katex/dist/katex.min.css';
-import { getCollection, render } from 'astro:content';
-import {
-  withBase,
-  formatDate,
-  estimateReadingTime,
-  buildNoteBibtex,
-} from '../../utils/site';
+import { getCollection } from 'astro:content';
+import { withBase } from '../../utils/site';
 
 export async function getStaticPaths() {
-  const allPosts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-    (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-  );
-  return allPosts.map((post) => ({
-    params: { id: post.id },
-    props: { post, allPosts },
-  }));
+  const posts = await getCollection('blog', ({ data }) => !data.draft);
+  return posts.map((post) => ({ params: { id: post.id } }));
 }
 
-const { post, allPosts } = Astro.props;
-const { Content, headings } = await render(post);
-const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
-const readMinutes = estimateReadingTime(post.body);
-const notePath = withBase(`/notes/${post.id}/`);
-const fullUrl = Astro.site ? new URL(notePath, Astro.site).toString() : notePath;
-const bibtex = buildNoteBibtex({
-  id: post.id,
-  title: post.data.title,
-  date: post.data.date,
-  url: fullUrl,
-});
-
-const related = allPosts
-  .filter((other) => other.id !== post.id)
-  .map((other) => ({
-    post: other,
-    score: other.data.tags.filter((t) => post.data.tags.includes(t)).length,
-  }))
-  .sort((a, b) => b.score - a.score || b.post.data.date.valueOf() - a.post.data.date.valueOf())
-  .slice(0, 3)
-  .map((item) => item.post);
+const { id } = Astro.params;
+const target = withBase(`/blog/${id}/`);
 ---
-<Base
-  title={post.data.title}
-  description={post.data.description}
-  ogType="article"
-  fullBleed={true}
->
-  <article class="d-article">
-    <header class="d-title">
-      <a class="article-back" href={withBase('/notes/')}>← All research notes</a>
-
-      <div class="article-tags">
-        {post.data.tags.map((tag) => (
-          <a class="pill" href={withBase(`/notes/?tag=${encodeURIComponent(tag)}`)}>
-            {tag}
-          </a>
-        ))}
-      </div>
-
-      <h1>{post.data.title}</h1>
-      <p class="lede">{post.data.description}</p>
-    </header>
-
-    <section class="d-byline" aria-label="Article metadata">
-      <div>
-        <h3>Author</h3>
-        <a href={withBase('/about/')}>Ibrahim Kabore</a>
-        <span class="sub">Geomatics &amp; GeoAI</span>
-      </div>
-      <div>
-        <h3>Affiliation</h3>
-        <p>USMS Beni Mellal</p>
-        <span class="sub">MSc Remote Sensing</span>
-      </div>
-      <div>
-        <h3>Published</h3>
-        <time datetime={post.data.date.toISOString()}>{formatDate(post.data.date)}</time>
-        <span class="sub">{readMinutes} min read</span>
-      </div>
-      <div>
-        <h3>Format</h3>
-        <p>{post.data.kind}</p>
-        {post.data.repo ? (
-          <a class="sub" href={post.data.repo}>Code &amp; data ↗</a>
-        ) : (
-          <span class="sub">Research note</span>
-        )}
-      </div>
-    </section>
-
-    {tocHeadings.length >= 2 && (
-      <aside class="d-toc" aria-label="Table of contents">
-        <p class="d-toc-title">Contents</p>
-        <ul>
-          {tocHeadings.map((heading) => (
-            <li class={`depth-${heading.depth}`}>
-              <a href={`#${heading.slug}`}>{heading.text}</a>
-            </li>
-          ))}
-        </ul>
-      </aside>
-    )}
-
-    <Content />
-
-    <footer class="d-appendix">
-      <div class="d-appendix-inner">
-        <section class="cite-box" aria-label="Citation">
-          <div class="cite-head">
-            <span class="kicker">Citation &amp; BibTeX</span>
-            <button class="pub-btn" type="button" id="copy-note-bib">
-              Copy BibTeX
-            </button>
-          </div>
-          <pre><code id="note-bibtex">{bibtex}</code></pre>
-        </section>
-
-        {related.length > 0 && (
-          <section class="related-section" aria-label="Related notes">
-            <h2>More research notes</h2>
-            <div class="related-grid">
-              {related.map((item) => (
-                <a class="related-card" href={withBase(`/notes/${item.id}/`)}>
-                  <span class="tag">{item.data.tags.slice(0, 2).join(' · ')}</span>
-                  <strong>{item.data.title}</strong>
-                  <span class="small mono">{formatDate(item.data.date)}</span>
-                </a>
-              ))}
-            </div>
-          </section>
-        )}
-      </div>
-    </footer>
-  </article>
-
-  <script is:inline>
-    const copyBtn = document.getElementById('copy-note-bib');
-    const bibEl = document.getElementById('note-bibtex');
-    if (copyBtn && bibEl) {
-      copyBtn.addEventListener('click', async () => {
-        await navigator.clipboard.writeText(bibEl.textContent || '');
-        const prev = copyBtn.textContent;
-        copyBtn.textContent = 'Copied';
-        setTimeout(() => {
-          copyBtn.textContent = prev;
-        }, 1600);
-      });
-    }
-  </script>
-</Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>Redirecting to Blog Article</title>
+</head>
+<body>
+  <p>Moved to <a href={target}>the blog article</a>.</p>
+</body>
+</html>

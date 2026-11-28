@@ -1,16 +1,170 @@
 ---
-import { withBase } from '../../utils/site';
-const target = withBase('/notes/');
+import Base from '../../layouts/Base.astro';
+import { noteThumbnails } from '../../data';
+import { getCollection } from 'astro:content';
+import { withBase, formatDate, estimateReadingTime } from '../../utils/site';
+
+const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
+);
+const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
 ---
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta http-equiv="refresh" content={`0;url=${target}`} />
-  <link rel="canonical" href={target} />
-  <title>Redirecting to Research Notes</title>
-</head>
-<body>
-  <p>Moved to <a href={target}>Research notes</a>.</p>
-</body>
-</html>
+<Base
+  title="Blog"
+  description="GeoAI research experiments, technical notes, and remote sensing tutorials by Ibrahim Kabore."
+>
+  <div class="pagehead">
+    <p class="kicker">GeoSpatial ML · Technical writing</p>
+    <h1>Blog</h1>
+    <p class="lede">
+      Research experiments, technical notes, and tutorials in remote sensing, spatial validation,
+      and geospatial machine learning.
+    </p>
+  </div>
+
+  <div class="filters">
+    <div class="filters-row">
+      <input
+        id="search"
+        type="search"
+        placeholder="Search by title, dataset, sensor, or method..."
+        aria-label="Search blog articles"
+      />
+      <span id="count" class="small mono" aria-live="polite">
+        Showing {posts.length} of {posts.length}
+      </span>
+    </div>
+
+    <div class="pill-bar" role="group" aria-label="Filter by format">
+      <button type="button" class="pill active" data-kind="" aria-pressed="true">
+        All formats
+      </button>
+      {kinds.map((kind) => (
+        <button type="button" class="pill" data-kind={kind} aria-pressed="false">
+          {kind}s
+        </button>
+      ))}
+    </div>
+
+    <div class="pill-bar" role="group" aria-label="Filter by topic">
+      <button type="button" class="pill active" data-tag="" aria-pressed="true">
+        All topics
+      </button>
+      {tags.map((tag) => (
+        <button type="button" class="pill" data-tag={tag} aria-pressed="false">
+          {tag}
+        </button>
+      ))}
+    </div>
+  </div>
+
+  <div class="postlist">
+    {posts.map((post) => {
+      const thumb = noteThumbnails[post.id];
+      return (
+        <article
+          class:list={['postitem', { 'no-thumb': !thumb }]}
+          data-post
+          data-kind={post.data.kind}
+          data-tags={JSON.stringify(post.data.tags)}
+        >
+          {thumb && (
+            <a class="postitem-thumb" href={withBase(`/blog/${post.id}/`)}>
+              <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
+            </a>
+          )}
+          <div>
+            <div class="postitem-meta">
+              <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
+              <span class="small mono">
+                {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
+              </span>
+            </div>
+            <h2>
+              <a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
+            </h2>
+            <p>{post.data.description}</p>
+          </div>
+        </article>
+      );
+    })}
+  </div>
+
+  <p id="empty" class="small" hidden>No matching blog articles.</p>
+
+  <script is:inline>
+    const searchInput = document.getElementById('search');
+    const kindPills = [...document.querySelectorAll('.pill[data-kind]')];
+    const tagPills = [...document.querySelectorAll('.pill[data-tag]')];
+    const items = [...document.querySelectorAll('[data-post]')];
+    const countEl = document.getElementById('count');
+    const emptyEl = document.getElementById('empty');
+
+    const params = new URLSearchParams(window.location.search);
+    let activeKind = params.get('kind') || '';
+    let activeTag = params.get('tag') || '';
+
+    function syncPills() {
+      kindPills.forEach((pill) => {
+        const match = (pill.getAttribute('data-kind') || '') === activeKind;
+        pill.classList.toggle('active', match);
+        pill.setAttribute('aria-pressed', String(match));
+      });
+      tagPills.forEach((pill) => {
+        const match = (pill.getAttribute('data-tag') || '') === activeTag;
+        pill.classList.toggle('active', match);
+        pill.setAttribute('aria-pressed', String(match));
+      });
+    }
+
+    function applyFilters() {
+      const q = (searchInput?.value || '').trim().toLowerCase();
+      let visible = 0;
+      items.forEach((el) => {
+        const text = (el.textContent || '').toLowerCase();
+        const kind = el.getAttribute('data-kind') || '';
+        const tags = JSON.parse(el.getAttribute('data-tags') || '[]');
+        const matchesQuery = !q || text.includes(q);
+        const matchesKind = !activeKind || kind === activeKind;
+        const matchesTag = !activeTag || tags.includes(activeTag);
+        const show = matchesQuery && matchesKind && matchesTag;
+        el.hidden = !show;
+        if (show) visible++;
+      });
+      if (countEl) countEl.textContent = `Showing ${visible} of ${items.length}`;
+      if (emptyEl) emptyEl.hidden = visible !== 0;
+    }
+
+    function updateUrl() {
+      const url = new URL(window.location.href);
+      if (activeKind) url.searchParams.set('kind', activeKind);
+      else url.searchParams.delete('kind');
+      if (activeTag) url.searchParams.set('tag', activeTag);
+      else url.searchParams.delete('tag');
+      history.replaceState(null, '', url);
+    }
+
+    kindPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeKind = pill.getAttribute('data-kind') || '';
+        updateUrl();
+        syncPills();
+        applyFilters();
+      });
+    });
+
+    tagPills.forEach((pill) => {
+      pill.addEventListener('click', () => {
+        activeTag = pill.getAttribute('data-tag') || '';
+        updateUrl();
+        syncPills();
+        applyFilters();
+      });
+    });
+
+    searchInput?.addEventListener('input', applyFilters);
+    syncPills();
+    applyFilters();
+  </script>
+</Base>

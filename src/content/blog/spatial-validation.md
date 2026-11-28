@@ -1,30 +1,42 @@
 ---
 title: "Why spatial validation matters in remote sensing"
-description: "A practical explanation of geographic leakage, spatial blocks and the difference between interpolation and transfer."
+description: "A practical guide to geographic leakage, spatial blocks, and the difference between interpolation and transfer."
 date: 2026-11-25
-kind: "Method"
+kind: "Tutorial"
+datasets: ["PASTIS-R regional split illustration"]
 tags: ["Spatial validation", "Methods"]
 ---
 
-## The danger of random splitting
+## 1. Research question
 
-Nearby satellite patches can share sensor acquisitions, landscape conditions and even overlapping footprints. Randomly splitting those patches may reward familiarity with nearby locations rather than the ability to generalize.
+Why do standard random train-test splits overestimate remote sensing model accuracy, and how should geospatial practitioners design spatial validation protocols that match their intended geographic deployment question?
 
-## A better experiment
+## 2. Study area and datasets
 
-Start by defining the deployment question. To predict new fields inside a familiar region, use blocks that separate nearby observations. For transfer to a new region, reserve an entire region. Check actual distances between footprints or centroids, and document which distance definition was used.
+To illustrate realistic spatial holdout design, this tutorial references the regional geographic split from the French PASTIS-R crop-mapping pilot, where 400 patches are divided into two training clusters, a northeastern validation cluster, and a geographically disjoint southern test region with a 12 km centroid exclusion buffer.
+
+## 3. Methodology
+
+Start by defining the deployment objective explicitly:
+1. **In-region interpolation (new fields inside a familiar landscape):** Partition data into spatial blocks with buffer distances separating development and test footprints.
+2. **Geographic transfer (new unseen regions):** Hold out an entire contiguous region, verify actual distances between patch footprints or centroids, and document the distance definition used.
+3. **Strict pipeline isolation:** Fit feature scaling, feature selection, and model weights on training data alone, select checkpoints using validation data, and inspect the test set only after all configurations are frozen.
+
+## 4. Scientific figures and maps
 
 <figure class="research-figure">
   <a href="/images/terramind/02_frozen_regions.png"><img src="/images/terramind/02_frozen_regions.png" alt="Example of regional geographic holdout used in the crop mapping experiment" loading="lazy"></a>
-  <figcaption>Actual regional split from the PASTIS-R pilot: the southern test region is geographically separated from development data.</figcaption>
+  <figcaption>Example regional split from the PASTIS-R pilot: the southern test region is geographically separated from development data.</figcaption>
 </figure>
 
-Fit scaling, feature selection and model parameters on training data alone. Select checkpoints using validation data. Inspect the test set only after configurations are frozen.
+## 5. Results
 
-## Reporting
+Following a spatial protocol changes both which metrics matter and how uncertainty is reported. Overall accuracy often hides rare-class failure; segmentation tasks should report class-balanced macro-F1 or IoU alongside class support and reference-normalized confusion matrices, while regression tasks should report RMSE, MAE, bias, and a domain baseline. Spatial-block resampling estimates paired uncertainty while preserving local geographic dependence.
 
-Accuracy can obscure rare-class errors. Alongside accuracy, report class-balanced F1 or IoU for segmentation, class support and confusion matrices. For regression, include RMSE, MAE, bias and a baseline.
+## 6. Limitations
 
-Spatial-block resampling can preserve some geographic dependence while estimating uncertainty in paired model differences. Its results are still conditional on the chosen blocks, test region and model configurations.
+Spatial-block bootstrap intervals and holdout scores remain conditional on the chosen block size, held-out region, and model configurations. A clean spatial split does not guarantee zero domain shift across continents or seasons; rather, it ensures the validation score answers the actual geographic question being asked.
 
-The objective is not a higher score. It is a score that answers the intended geographic question.
+## 7. Reproducible code and references
+
+- **Applied example:** See [Can TerraMind generalize across geographic regions?](/blog/terramind-geographic-generalization/) for a worked implementation of this 12 km regional holdout and 10 km paired spatial-block bootstrap protocol.

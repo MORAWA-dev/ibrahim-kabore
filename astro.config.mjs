@@ -24,7 +24,15 @@ function rehypeBaseImages(basePath) {
     if (node.type === 'element' && node.properties) {
       for (const attr of ['src', 'href']) {
         const val = node.properties[attr];
-        if (typeof val === 'string' && val.startsWith('/images/')) {
+        if (
+          typeof val === 'string' &&
+          (val.startsWith('/images/') ||
+            val.startsWith('/blog/') ||
+            val.startsWith('/research/') ||
+            val.startsWith('/projects/') ||
+            val.startsWith('/cv/') ||
+            val.startsWith('/about/'))
+        ) {
           node.properties[attr] = `${prefix}${val}`;
         }
       }

@@ -8,12 +8,12 @@ interface Props {
 
 const { project } = Astro.props;
 const studyHref = project.noteSlug
-  ? withBase(`/notes/${project.noteSlug}/`)
+  ? withBase(`/blog/${project.noteSlug}/`)
   : project.href
     ? withBase(project.href)
     : undefined;
 const imageSrc = project.image ? withBase(project.image) : undefined;
-const actionLabel = project.actionLabel ?? 'Read study';
+const actionLabel = project.actionLabel ?? 'Read article';
 ---
 <article class="card research-card">
   {imageSrc && studyHref && (
@@ -29,12 +29,13 @@ const actionLabel = project.actionLabel ?? 'Read study';
   <div class="tag">{project.area}</div>
   <h3>{studyHref ? <a href={studyHref}>{project.name}</a> : project.name}</h3>
   <p>{project.description}</p>
+  <p class="dataset-line"><strong>Datasets:</strong> {project.datasets.join(' · ')}</p>
   <p class="result">{project.result}</p>
   <p class="small">{project.note}</p>
   {(studyHref || project.repo) && (
     <div class="card-actions">
       {studyHref && <a href={studyHref}>{actionLabel} →</a>}
-      {project.repo && <a href={project.repo}>Code ↗</a>}
+      {project.repo && <a href={project.repo}>Repository ↗</a>}
     </div>
   )}
 </article>

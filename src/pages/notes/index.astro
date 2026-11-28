@@ -1,130 +1,16 @@
 ---
-import Base from '../../layouts/Base.astro';
-import { noteThumbnails } from '../../data';
-import { getCollection } from 'astro:content';
-import { withBase, formatDate, estimateReadingTime } from '../../utils/site';
-
-const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
-);
-const tags = [...new Set(posts.flatMap((p) => p.data.tags))].sort();
+import { withBase } from '../../utils/site';
+const target = withBase('/blog/');
 ---
-<Base
-  title="Notes"
-  description="Research notes on remote sensing experiments, spatial validation, and geospatial machine learning."
->
-  <div class="pagehead">
-    <p class="kicker">Technical writing</p>
-    <h1>Research notes</h1>
-    <p class="lede">
-      Visual research essays on remote sensing experiments, spatial validation, and what empirical benchmarks establish.
-    </p>
-  </div>
-
-  <div class="filters">
-    <div class="filters-row">
-      <input
-        id="search"
-        type="search"
-        placeholder="Search notes by title, method, or sensor..."
-        aria-label="Search research notes"
-      />
-      <span id="count" class="small mono" aria-live="polite">
-        Showing {posts.length} of {posts.length}
-      </span>
-    </div>
-    <div class="pill-bar" role="group" aria-label="Filter by topic">
-      <button type="button" class="pill active" data-tag="" aria-pressed="true">
-        All topics
-      </button>
-      {tags.map((tag) => (
-        <button type="button" class="pill" data-tag={tag} aria-pressed="false">
-          {tag}
-        </button>
-      ))}
-    </div>
-  </div>
-
-  <div class="postlist">
-    {posts.map((post) => {
-      const thumb = noteThumbnails[post.id];
-      return (
-        <article
-          class:list={['postitem', { 'no-thumb': !thumb }]}
-          data-post
-          data-tags={JSON.stringify(post.data.tags)}
-        >
-          {thumb && (
-            <a class="postitem-thumb" href={withBase(`/notes/${post.id}/`)}>
-              <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
-            </a>
-          )}
-          <div>
-            <div class="postitem-meta">
-              <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
-              <span class="small mono">
-                {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
-              </span>
-            </div>
-            <h2>
-              <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
-            </h2>
-            <p>{post.data.description}</p>
-          </div>
-        </article>
-      );
-    })}
-  </div>
-
-  <p id="empty" class="small" hidden>No matching research notes.</p>
-
-  <script is:inline>
-    const searchInput = document.getElementById('search');
-    const pills = [...document.querySelectorAll('.pill[data-tag]')];
-    const items = [...document.querySelectorAll('[data-post]')];
-    const countEl = document.getElementById('count');
-    const emptyEl = document.getElementById('empty');
-
-    let activeTag = new URLSearchParams(window.location.search).get('tag') || '';
-
-    function syncPills() {
-      pills.forEach((pill) => {
-        const isMatch = (pill.getAttribute('data-tag') || '') === activeTag;
-        pill.classList.toggle('active', isMatch);
-        pill.setAttribute('aria-pressed', String(isMatch));
-      });
-    }
-
-    function applyFilters() {
-      const q = (searchInput?.value || '').trim().toLowerCase();
-      let visible = 0;
-      items.forEach((el) => {
-        const text = (el.textContent || '').toLowerCase();
-        const tags = JSON.parse(el.getAttribute('data-tags') || '[]');
-        const matchesQuery = !q || text.includes(q);
-        const matchesTag = !activeTag || tags.includes(activeTag);
-        const show = matchesQuery && matchesTag;
-        el.hidden = !show;
-        if (show) visible++;
-      });
-      if (countEl) countEl.textContent = `Showing ${visible} of ${items.length}`;
-      if (emptyEl) emptyEl.hidden = visible !== 0;
-    }
-
-    pills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        activeTag = pill.getAttribute('data-tag') || '';
-        const url = new URL(window.location.href);
-        if (activeTag) url.searchParams.set('tag', activeTag);
-        else url.searchParams.delete('tag');
-        history.replaceState(null, '', url);
-        syncPills();
-        applyFilters();
-      });
-    });
-
-    searchInput?.addEventListener('input', applyFilters);
-    syncPills();
-    applyFilters();
-  </script>
-</Base>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta http-equiv="refresh" content={`0;url=${target}`} />
+  <link rel="canonical" href={target} />
+  <title>Redirecting to Blog</title>
+</head>
+<body>
+  <p>Moved to <a href={target}>Blog</a>.</p>
+</body>
+</html>

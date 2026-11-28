@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import ProjectCard from '../components/ProjectCard.astro';
-import { projects, noteThumbnails } from '../data';
+import { projects, noteThumbnails, researchDirections } from '../data';
 import { getCollection } from 'astro:content';
 import { withBase, formatDate, estimateReadingTime } from '../utils/site';
 
@@ -12,15 +12,17 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 <Base title="Ibrahim Kabore">
   <section class="hero">
     <div>
-      <p class="kicker">Geomatics · Remote Sensing · GeoAI</p>
+      <p class="kicker">Ibrahim Kabore · Geomatics · Remote Sensing · GeoAI</p>
       <h1>Earth observation and geospatial machine learning.</h1>
       <p class="lede">
-        Research notes and reproducible experiments in remote sensing, soil spectroscopy, and spatial
-        validation, with baselines and explicit limitations.
+        I am a geomatics and remote sensing researcher working on satellite time series, digital soil
+        mapping, and geospatial foundation models. My work focuses on reproducible baselines,
+        spatial validation, and explicit reporting of uncertainty.
       </p>
       <div class="buttons">
-        <a class="button" href={withBase('/notes/')}>Read research notes</a>
-        <a class="button secondary" href={withBase('/publications/')}>Publications &amp; thesis</a>
+        <a class="button" href={withBase('/research/')}>Research &amp; MSc thesis</a>
+        <a class="button secondary" href={withBase('/blog/')}>Read the blog</a>
+        <a class="button secondary" href={withBase('/cv/')}>Academic CV</a>
       </div>
     </div>
 
@@ -43,17 +45,48 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         Crop macro-F1 on a southern PASTIS-R holdout (0–25% scale). Absolute performance remains
         modest and fine parcel boundaries blur.
       </p>
-      <a href={withBase('/notes/terramind-geographic-generalization/')}>Read the experiment →</a>
+      <a href={withBase('/blog/terramind-geographic-generalization/')}>Read the full study →</a>
     </aside>
   </section>
 
   <section class="section">
     <div class="section-head">
       <div>
-        <h2>Research notes</h2>
-        <p class="small">Visual research essays on Earth observation experiments, methods, and empirical limits.</p>
+        <h2>Research interests</h2>
+        <p class="small">Core questions across spectroscopy, multimodal Earth observation, and spatial validation.</p>
       </div>
-      <a href={withBase('/notes/')}>Browse all {posts.length} notes →</a>
+      <a href={withBase('/about/')}>Background &amp; contact →</a>
+    </div>
+    <div class="grid">
+      {researchDirections.map((dir) => (
+        <article class="card">
+          <h3>{dir.title}</h3>
+          <p>{dir.summary}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Selected projects</h2>
+        <p class="small">Studies with documented datasets, quantitative baselines, and repositories.</p>
+      </div>
+      <a href={withBase('/projects/')}>All {projects.length} projects →</a>
+    </div>
+    <div class="grid">
+      {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h2>Blog: experiments, notes &amp; tutorials</h2>
+        <p class="small">Structured scientific write-ups following question, data, method, results, and limitations.</p>
+      </div>
+      <a href={withBase('/blog/')}>Browse all {posts.length} posts →</a>
     </div>
     <div class="postlist">
       {posts.map((post) => {
@@ -61,7 +94,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         return (
           <article class:list={['postitem', { 'no-thumb': !thumb }]}>
             {thumb && (
-              <a class="postitem-thumb" href={withBase(`/notes/${post.id}/`)}>
+              <a class="postitem-thumb" href={withBase(`/blog/${post.id}/`)}>
                 <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
               </a>
             )}
@@ -73,26 +106,13 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
                 </span>
               </div>
               <h3>
-                <a href={withBase(`/notes/${post.id}/`)}>{post.data.title}</a>
+                <a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
               </h3>
               <p>{post.data.description}</p>
             </div>
           </article>
         );
       })}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="section-head">
-      <div>
-        <h2>Selected studies</h2>
-        <p class="small">Benchmarks across gravimetric, optical-radar, and digital soil mapping pipelines.</p>
-      </div>
-      <a href={withBase('/projects/')}>All studies →</a>
-    </div>
-    <div class="grid">
-      {projects.slice(0, 3).map((project) => <ProjectCard project={project} />)}
     </div>
   </section>
 </Base>

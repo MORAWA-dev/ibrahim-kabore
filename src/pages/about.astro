@@ -1,10 +1,11 @@
 ---
 import Base from '../layouts/Base.astro';
+import { researchDirections } from '../data';
 import { withBase } from '../utils/site';
 ---
 <Base
   title="About"
-  description="Academic profile, education, and research methods of Ibrahim Kabore."
+  description="Background, research direction, and contact links for Ibrahim Kabore."
 >
   <div class="pagehead">
     <p class="kicker">Academic profile</p>
@@ -16,40 +17,36 @@ import { withBase } from '../utils/site';
   </div>
 
   <section class="section">
-    <h2>Education</h2>
+    <h2>Background</h2>
     <p>
       <strong>MSc in Geomatics and Remote Sensing</strong><br />
       Université Sultan Moulay Slimane, Faculty of Sciences and Techniques, Beni Mellal, Morocco.
     </p>
-    <p class="small">
-      Thesis work focused on harmonizing Moroccan and Mediterranean Vis–NIR soil spectral libraries
-      for soil organic matter estimation and predictive uncertainty.
+    <p>
+      My graduate work examined cross-library harmonization of Moroccan and Mediterranean Vis–NIR
+      soil spectral libraries for soil organic matter estimation, with an emphasis on honest
+      uncertainty quantification and negative-result reporting.
     </p>
   </section>
 
   <section class="section">
-    <h2>Methods &amp; technical stack</h2>
+    <h2>Research direction</h2>
     <div class="grid">
-      <article class="card">
-        <h3>Earth observation &amp; GIS</h3>
-        <p>Sentinel-1 SAR, Sentinel-2, HLS, EnMAP hyperspectral, GRACE/GRACE-FO, MODIS, Google Earth Engine, QGIS.</p>
-      </article>
-      <article class="card">
-        <h3>GeoAI &amp; modeling</h3>
-        <p>PyTorch, geospatial foundation models (TerraMind, Prithvi), Vis–NIR chemometrics, CatBoost, spatial regression.</p>
-      </article>
-      <article class="card">
-        <h3>Validation &amp; tooling</h3>
-        <p>Python, R, spatial block cross-validation, paired block-bootstrap intervals, HAC time-series inference.</p>
-      </article>
+      {researchDirections.map((dir) => (
+        <article class="card">
+          <h3>{dir.title}</h3>
+          <p>{dir.summary}</p>
+        </article>
+      ))}
     </div>
   </section>
 
   <section class="section">
-    <h2>Identifiers &amp; links</h2>
+    <h2>Contact &amp; profiles</h2>
     <p>
       <a href="https://github.com/MORAWA-dev" rel="me">GitHub (MORAWA-dev)</a> ·{' '}
       <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID (0009-0006-1008-5628)</a> ·{' '}
+      <a href={withBase('/cv/')}>Academic CV</a> ·{' '}
       <a href={withBase('/rss.xml')}>RSS feed</a>
     </p>
   </section>

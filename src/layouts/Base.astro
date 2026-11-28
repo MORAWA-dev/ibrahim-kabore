@@ -12,7 +12,7 @@ interface Props {
 
 const {
   title = 'Ibrahim Kabore',
-  description = 'Geomatics, remote sensing, GeoAI, and spatial data science research notes by Ibrahim Kabore.',
+  description = 'Geomatics, remote sensing, GeoAI, and spatial data science research by Ibrahim Kabore.',
   ogType = 'website',
   fullBleed = false,
 } = Astro.props;
@@ -22,15 +22,17 @@ const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
 const canonicalURL = Astro.site ? new URL(Astro.url.pathname, Astro.site).toString() : Astro.url.pathname;
 
 const links = [
-  ['Notes', '/notes/'],
-  ['Publications', '/publications/'],
+  ['Home', '/'],
+  ['Research', '/research/'],
   ['Projects', '/projects/'],
+  ['Blog', '/blog/'],
+  ['CV', '/cv/'],
   ['About', '/about/'],
 ] as const;
 
 function isActive(targetPath: string): boolean {
   const fullTarget = withBase(targetPath).replace(/\/$/, '') || '/';
-  if (targetPath === '/notes/' && currentPath.startsWith(withBase('/notes/').replace(/\/$/, ''))) {
+  if (targetPath === '/blog/' && currentPath.startsWith(withBase('/blog/').replace(/\/$/, ''))) {
     return true;
   }
   return currentPath === fullTarget;
@@ -45,7 +47,7 @@ function isActive(targetPath: string): boolean {
   <title>{pageTitle}</title>
   <link rel="canonical" href={canonicalURL} />
   <link rel="icon" type="image/svg+xml" href={withBase('/favicon.svg')} />
-  <link rel="alternate" type="application/rss+xml" title="Ibrahim Kabore: Research Notes" href={withBase('/rss.xml')} />
+  <link rel="alternate" type="application/rss+xml" title="Ibrahim Kabore: GeoAI & Remote Sensing Blog" href={withBase('/rss.xml')} />
   <meta property="og:title" content={pageTitle} />
   <meta property="og:description" content={description} />
   <meta property="og:type" content={ogType} />
@@ -92,6 +94,7 @@ function isActive(targetPath: string): boolean {
     <span>© {new Date().getFullYear()} Ibrahim Kabore · Geomatics, Remote Sensing &amp; GeoAI</span>
     <a href="https://github.com/MORAWA-dev" rel="me">GitHub</a>
     <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID</a>
+    <a href={withBase('/cv/')}>CV</a>
     <a href={withBase('/rss.xml')}>RSS</a>
   </footer>
   <script is:inline>

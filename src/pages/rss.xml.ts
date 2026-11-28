@@ -8,16 +8,16 @@ export async function GET(context: { site: URL | undefined }) {
   );
 
   return rss({
-    title: 'Ibrahim Kabore: Research Notes',
+    title: 'Ibrahim Kabore: GeoAI & Remote Sensing Blog',
     description:
-      'Geomatics, remote sensing, GeoAI, and spatial data science notes by Ibrahim Kabore.',
+      'Geomatics, remote sensing, GeoAI, and spatial data science articles by Ibrahim Kabore.',
     site: context.site ?? 'https://morawa-dev.github.io',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
       description: post.data.description,
       categories: post.data.tags,
-      link: withBase(`/notes/${post.id}/`),
+      link: withBase(`/blog/${post.id}/`),
     })),
     customData: '<language>en-us</language>',
   });
