@@ -70,7 +70,7 @@ export const projects: ProjectStudy[] = [
     datasets: ['PASTIS-R (400 patches)', 'Sentinel-2', 'Sentinel-1 SAR'],
     description:
       'Six optical, radar, and fusion configurations evaluated on geographically separated PASTIS-R patches.',
-    result: '18.59% crop macro-F1; +5.66 pp versus fusion U-Net.',
+    result: '18.59% crop macro-F1; +5.66 pp (unrounded) vs. fusion U-Net (95% conditional block CI: 2.87–10.41 pp).',
     note: 'Single southern-region holdout; limited absolute performance.',
     image: '/images/terramind/06_segmentation_comparison.png',
     imageAlt: 'Satellite RGB, reference crop labels and model predictions on held-out PASTIS-R patches',

@@ -252,13 +252,66 @@ h1 {
   background: var(--accent-soft);
 }
 
-/* Home Hero & Featured Experiment */
+/* Home Hero & Identity Block */
 .hero {
-  padding: 56px 0 44px;
+  padding: 52px 0 44px;
   display: grid;
   grid-template-columns: 1.4fr 1fr;
   gap: 48px;
   align-items: start;
+}
+
+.identity-block {
+  display: flex;
+  gap: 16px;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.identity-mark {
+  width: 56px;
+  height: 56px;
+  border-radius: 6px;
+  background: var(--accent);
+  color: #ffffff;
+  display: grid;
+  place-items: center;
+  font-family: var(--mono);
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  flex-shrink: 0;
+}
+
+:root[data-theme='dark'] .identity-mark {
+  color: #0d161f;
+}
+
+.identity-meta h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+  margin: 0 0 4px;
+}
+
+.identity-role {
+  margin: 0;
+  font-size: 0.96rem;
+  color: var(--ink-strong);
+  font-weight: 500;
+}
+
+.identity-affil {
+  margin: 2px 0 0;
+  font-size: 0.86rem;
+  color: var(--muted);
+}
+
+.identity-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-top: 14px;
+  font-family: var(--mono);
+  font-size: 0.78rem;
 }
 
 .evidence {

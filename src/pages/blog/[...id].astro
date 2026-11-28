@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import 'katex/dist/katex.min.css';
+import { noteThumbnails } from '../../data';
 import { getCollection, render } from 'astro:content';
 import {
   withBase,
@@ -21,6 +22,7 @@ export async function getStaticPaths() {
 
 const { post, allPosts } = Astro.props;
 const { Content, headings } = await render(post);
+const thumb = noteThumbnails[post.id];
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const readMinutes = estimateReadingTime(post.body);
 const postPath = withBase(`/blog/${post.id}/`);
@@ -47,6 +49,8 @@ const related = allPosts
   description={post.data.description}
   ogType="article"
   fullBleed={true}
+  image={thumb?.src}
+  imageAlt={thumb?.alt}
 >
   <article class="d-article">
     <header class="d-title">

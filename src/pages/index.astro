@@ -12,17 +12,30 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
 <Base title="Ibrahim Kabore">
   <section class="hero">
     <div>
-      <p class="kicker">Ibrahim Kabore · Geomatics · Remote Sensing · GeoAI</p>
-      <h1>Earth observation and geospatial machine learning.</h1>
+      <div class="identity-block">
+        <div class="identity-mark" aria-hidden="true">IK</div>
+        <div class="identity-meta">
+          <h1>Ibrahim Kabore</h1>
+          <p class="identity-role">Geomatics &amp; Remote Sensing Researcher</p>
+          <p class="identity-affil">MSc, Université Sultan Moulay Slimane · Beni Mellal, Morocco</p>
+        </div>
+      </div>
+
       <p class="lede">
-        I am a geomatics and remote sensing researcher working on satellite time series, digital soil
-        mapping, and geospatial foundation models. My work focuses on reproducible baselines,
-        spatial validation, and explicit reporting of uncertainty.
+        I study satellite time series, Vis–NIR soil spectroscopy, and Earth observation foundation
+        models, with an emphasis on reproducible baselines, spatial holdouts, and explicit uncertainty.
       </p>
+
+      <div class="identity-links" aria-label="Research profiles">
+        <a href="https://github.com/MORAWA-dev" rel="me">GitHub ↗</a>
+        <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID ↗</a>
+        <a href={withBase('/cv/')}>Academic CV</a>
+        <a href={withBase('/about/')}>About &amp; contact</a>
+      </div>
+
       <div class="buttons">
         <a class="button" href={withBase('/research/')}>Research &amp; MSc thesis</a>
         <a class="button secondary" href={withBase('/blog/')}>Read the blog</a>
-        <a class="button secondary" href={withBase('/cv/')}>Academic CV</a>
       </div>
     </div>
 
@@ -42,8 +55,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         <div class="bar" style="width: 74.36%"></div>
       </div>
       <p class="small">
-        Crop macro-F1 on a southern PASTIS-R holdout (0–25% scale). Absolute performance remains
-        modest and fine parcel boundaries blur.
+        Southern PASTIS-R holdout crop macro-F1 (0–25% scale). Unrounded paired gain: +5.66 pp
+        (10 km spatial-block bootstrap conditional CI: 2.87–10.41 pp across 711/1,000 replicates).
+        Absolute performance remains limited.
       </p>
       <a href={withBase('/blog/terramind-geographic-generalization/')}>Read the full study →</a>
     </aside>
