@@ -47,6 +47,7 @@ export default defineConfig({
   site,
   base,
   trailingSlash: 'always',
+  devToolbar: { enabled: false },
   markdown: {
     remarkPlugins: [remarkMath],
     rehypePlugins: [rehypeKatex, () => rehypeBaseImages(base)],

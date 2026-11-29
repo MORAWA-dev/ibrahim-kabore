@@ -2,7 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import { noteThumbnails } from '../../data';
 import { getCollection } from 'astro:content';
-import { withBase, formatDate, estimateReadingTime } from '../../utils/site';
+import { withBase, formatDate, estimateReadingTime, thumbnailSrc } from '../../utils/site';
 
 const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
   (a, b) => b.data.date.valueOf() - a.data.date.valueOf()
@@ -31,7 +31,8 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
         placeholder="Search by title, dataset, sensor, or method..."
         aria-label="Search blog articles"
       />
-      <span id="count" class="small mono" aria-live="polite">
+      <label class="filter-topic"><span>Topic</span><select id="topic" aria-label="Filter by topic"><option value="">All topics</option>{tags.map((tag) => <option value={tag}>{tag}</option>)}</select></label>
+      <span id="count" class="small" aria-live="polite">
         Showing {posts.length} of {posts.length}
       </span>
     </div>
@@ -47,16 +48,6 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
       ))}
     </div>
 
-    <div class="pill-bar" role="group" aria-label="Filter by topic">
-      <button type="button" class="pill active" data-tag="" aria-pressed="true">
-        All topics
-      </button>
-      {tags.map((tag) => (
-        <button type="button" class="pill" data-tag={tag} aria-pressed="false">
-          {tag}
-        </button>
-      ))}
-    </div>
   </div>
 
   <div class="postlist">
@@ -68,15 +59,16 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
           data-post
           data-kind={post.data.kind}
           data-tags={JSON.stringify(post.data.tags)}
+          data-search={[post.data.title, post.data.description, ...post.data.tags, ...post.data.datasets, post.data.kind].join(' ')}
         >
           {thumb && (
             <a class="postitem-thumb" href={withBase(`/blog/${post.id}/`)}>
-              <img src={withBase(thumb.src)} alt={thumb.alt} loading="lazy" />
+              <img src={thumbnailSrc(thumb.src)} alt={thumb.alt} loading="lazy" decoding="async" />
             </a>
           )}
           <div>
             <div class="postitem-meta">
-              <span class="tag">{post.data.kind} · {post.data.tags.join(' · ')}</span>
+              <span class="tag">{post.data.kind}</span>
               <span class="small mono">
                 {formatDate(post.data.date)} · {estimateReadingTime(post.body)} min read
               </span>
@@ -85,6 +77,7 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
               <a href={withBase(`/blog/${post.id}/`)}>{post.data.title}</a>
             </h2>
             <p>{post.data.description}</p>
+            <div class="post-topics">{post.data.tags.map((tag) => <a href={`?tag=${encodeURIComponent(tag)}`} class="topic-link">{tag}</a>)}</div>
           </div>
         </article>
       );
@@ -96,7 +89,7 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
   <script is:inline>
     const searchInput = document.getElementById('search');
     const kindPills = [...document.querySelectorAll('.pill[data-kind]')];
-    const tagPills = [...document.querySelectorAll('.pill[data-tag]')];
+    const topicSelect = document.getElementById('topic');
     const items = [...document.querySelectorAll('[data-post]')];
     const countEl = document.getElementById('count');
     const emptyEl = document.getElementById('empty');
@@ -104,15 +97,14 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
     const params = new URLSearchParams(window.location.search);
     let activeKind = params.get('kind') || '';
     let activeTag = params.get('tag') || '';
+    if (!kindPills.some(pill => (pill.getAttribute('data-kind') || '') === activeKind)) activeKind = '';
+    if (topicSelect && !Array.from(topicSelect.options).some(option => option.value === activeTag)) activeTag = '';
+    if (topicSelect) topicSelect.value = activeTag;
+    if (searchInput) searchInput.value = params.get('q') || '';
 
     function syncPills() {
       kindPills.forEach((pill) => {
         const match = (pill.getAttribute('data-kind') || '') === activeKind;
-        pill.classList.toggle('active', match);
-        pill.setAttribute('aria-pressed', String(match));
-      });
-      tagPills.forEach((pill) => {
-        const match = (pill.getAttribute('data-tag') || '') === activeTag;
         pill.classList.toggle('active', match);
         pill.setAttribute('aria-pressed', String(match));
       });
@@ -122,7 +114,7 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
       const q = (searchInput?.value || '').trim().toLowerCase();
       let visible = 0;
       items.forEach((el) => {
-        const text = (el.textContent || '').toLowerCase();
+        const text = (el.getAttribute('data-search') || '').toLowerCase();
         const kind = el.getAttribute('data-kind') || '';
         const tags = JSON.parse(el.getAttribute('data-tags') || '[]');
         const matchesQuery = !q || text.includes(q);
@@ -142,6 +134,8 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
       else url.searchParams.delete('kind');
       if (activeTag) url.searchParams.set('tag', activeTag);
       else url.searchParams.delete('tag');
+      if (searchInput?.value.trim()) url.searchParams.set('q', searchInput.value.trim());
+      else url.searchParams.delete('q');
       history.replaceState(null, '', url);
     }
 
@@ -154,16 +148,13 @@ const kinds = ['Experiment', 'Technical note', 'Tutorial'] as const;
       });
     });
 
-    tagPills.forEach((pill) => {
-      pill.addEventListener('click', () => {
-        activeTag = pill.getAttribute('data-tag') || '';
-        updateUrl();
-        syncPills();
-        applyFilters();
-      });
+    topicSelect?.addEventListener('change', () => {
+      activeTag = topicSelect.value;
+      updateUrl();
+      applyFilters();
     });
 
-    searchInput?.addEventListener('input', applyFilters);
+    searchInput?.addEventListener('input', () => { updateUrl(); applyFilters(); });
     syncPills();
     applyFilters();
   </script>

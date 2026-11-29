@@ -4,6 +4,7 @@ description: "A matched optical-radar benchmark on 400 PASTIS-R patches, and the
 date: 2026-11-27
 kind: "Experiment"
 datasets: ["PASTIS-R (400 patches)", "Sentinel-2", "Sentinel-1 SAR"]
+repo: "https://github.com/MORAWA-dev/terramind-crop-fusion"
 tags: ["Foundation models", "Spatial validation", "Agriculture"]
 ---
 
@@ -61,4 +62,4 @@ Although pretrained representations improved relative performance on this spatia
 ## 7. Reproducible code and references
 
 - **Benchmarks and source data:** [PASTIS-R dataset (Zenodo)](https://doi.org/10.5281/zenodo.5735646); [TerraMind paper (arXiv:2504.11171)](https://arxiv.org/abs/2504.11171).
-- **Study artifacts:** Experiment figures and summary metrics are archived in this repository; public training scripts are not yet linked separately.
+- **Study artifacts:** Experiment figures and summary metrics are included above. The [TerraMind project repository](https://github.com/MORAWA-dev/terramind-crop-fusion) currently contains a project summary; training scripts are not yet available there.

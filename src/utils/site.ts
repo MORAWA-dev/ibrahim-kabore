@@ -10,6 +10,23 @@ export function withBase(path: string): string {
   return `${rawBase}${normalized}`;
 }
 
+const previewPaths = new Set([
+  '/images/cygnss/southern_amazon_cygnss.png',
+  '/images/terramind/06_segmentation_comparison.png',
+  '/images/terramind/02_frozen_regions.png',
+  '/images/prithvi/04_segmentation_comparison.png',
+  '/images/enmap/02_crop_spectra.png',
+  '/images/enmap/04_parcel_maps.png',
+  '/images/lucas/04_aggregate_observed_predicted.png',
+]);
+
+/** Use small display derivatives for previews while keeping the original scientific files. */
+export function thumbnailSrc(path: string): string {
+  if (!previewPaths.has(path)) return withBase(path);
+  const name = path.slice('/images/'.length).replace('/', '-').replace(/\.png$/, '-thumb.webp');
+  return withBase(`/images/previews/${name}`);
+}
+
 /** Format a UTC date concisely for academic notes (e.g. "27 Nov 2026"). */
 export function formatDate(date: Date): string {
   return date.toLocaleDateString('en-GB', {
@@ -47,7 +64,7 @@ export function buildNoteBibtex(opts: {
     `  title        = {${opts.title}},`,
     `  year         = {${year}},`,
     `  howpublished = {Research note, \\url{${opts.url}}},`,
-    `  note         = {Accessed: ${opts.date.toISOString().slice(0, 10)}}`,
+    `  note         = {Published: ${opts.date.toISOString().slice(0, 10)}}`,
     `}`,
   ].join('\n');
 }

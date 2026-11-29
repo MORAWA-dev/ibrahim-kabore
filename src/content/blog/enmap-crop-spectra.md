@@ -4,6 +4,7 @@ description: "From spectral quality screening to parcel-level classification in 
 date: 2026-11-27
 kind: "Experiment"
 datasets: ["EnMAP hyperspectral imagery (180/224 bands)", "Dutch crop-register parcels"]
+repo: "https://github.com/MORAWA-dev/enmap-hyperspectral-crops"
 tags: ["Hyperspectral", "Agriculture", "Spatial validation"]
 ---
 
@@ -17,7 +18,7 @@ The experiment analyzes an EnMAP hyperspectral acquisition over Groningen, Nethe
 
 ## 3. Methodology
 
-Spectral quality screening retained 180 of the original 224 EnMAP spectral bands, removing low-transmission atmospheric water-absorption windows and noisy detector bands. Parcel-level spectral statistics were extracted following inward parcel buffering and validity checks to mitigate edge mixing with field boundaries. Models were evaluated across spatially separated parcel blocks (28 held-out test blocks) with a development exclusion buffer to prevent neighboring parcel leakage.
+Spectral quality screening retained 180 of the original 224 EnMAP spectral bands. Parcel-level spectral statistics were extracted after a 22 m inward buffer and validity checks. Of 4,063 eligible parcels, a frozen 3 km spatial-block split with a 300 m centroid exclusion buffer retained 2,961 for development and 1,008 in 17 held-out test blocks, excluding 94 parcels. Logistic regression was selected using development validation. A matched exploratory logistic comparison used all 180 bands versus nine nearest wavelengths to Sentinel-2 bands; these are not actual Sentinel-2 acquisitions or spectral-response convolution.
 
 ## 4. Scientific figures and maps
 
@@ -38,12 +39,12 @@ Spectral quality screening retained 180 of the original 224 EnMAP spectral bands
 
 ## 5. Results
 
-In the paired full-spectrum comparison evaluated over 28 spatially held-out test blocks, the selected spectral representation improved parcel-level macro-F1 by `+0.0267` (approximately 0.027). A paired spatial-block bootstrap confidence interval was not computed for this experiment.
+The development-selected full-spectrum logistic model achieved test macro-F1 of 0.9578, balanced accuracy of 96.39%, and overall accuracy of 96.73% (975 of 1,008 parcels). In the exploratory matched logistic comparison, the nine-band comparator achieved macro-F1 of 0.8879. The 180-band model therefore gained 6.99 percentage points; paired spatial-block bootstrap resampling (17 blocks, 1,000 replicates) gave a descriptive 95% interval of 4.61 to 9.87 percentage points.
 
 ## 6. Limitations
 
-This is a single-date, single-scene experiment (10 August 2022 over Groningen) on 28 held-out spatial blocks without a paired bootstrap confidence interval. The measured `+0.0267` macro-F1 difference pertains solely to that paired experimental comparison and does not constitute evidence of geographic transfer to other regions or temporal transfer across growing seasons.
+This is a single-date, single-scene experiment (10 August 2022 over Groningen) on 17 held-out spatial blocks. The comparison is exploratory and describes eligible fields within this scene; it does not establish transfer to other regions or seasons. Nine nearest EnMAP wavelengths do not reproduce the actual spectral response or acquisition conditions of Sentinel-2.
 
 ## 7. Reproducible code and references
 
-- **Study artifacts:** Spectral screening, spatial partitioning, and parcel prediction maps are included above; standalone code is not yet linked publicly.
+- **Code and results:** [EnMAP hyperspectral crops repository](https://github.com/MORAWA-dev/enmap-hyperspectral-crops). The notebooks and aggregate results are available; obtain the original data under the applicable source terms.

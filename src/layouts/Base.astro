@@ -10,6 +10,8 @@ interface Props {
   fullBleed?: boolean;
   image?: string;
   imageAlt?: string;
+  publishedDate?: Date;
+  tags?: string[];
 }
 
 const {
@@ -19,6 +21,8 @@ const {
   fullBleed = false,
   image = '/images/og-card.png',
   imageAlt = 'Ibrahim Kabore — Remote Sensing, GeoAI and Spatial Data Science',
+  publishedDate,
+  tags = [],
 } = Astro.props;
 
 const pageTitle = title === 'Ibrahim Kabore' ? 'Ibrahim Kabore | Remote Sensing & GeoAI' : `${title} | Ibrahim Kabore`;
@@ -28,6 +32,18 @@ const imagePath = withBase(image);
 const ogImage = Astro.site && !/^https?:\/\//.test(imagePath)
   ? new URL(imagePath, Astro.site).toString()
   : imagePath;
+const homeUrl = Astro.site ? new URL(withBase('/'), Astro.site).toString() : withBase('/');
+const person = {
+  '@type': 'Person',
+  name: 'Ibrahim Kabore',
+  url: homeUrl,
+  sameAs: ['https://orcid.org/0009-0006-1008-5628', 'https://github.com/MORAWA-dev', 'https://www.linkedin.com/in/ibrahimkabore/', 'https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en'],
+};
+const structuredData = publishedDate ? {
+  '@context': 'https://schema.org', '@type': 'BlogPosting', headline: title, description,
+  url: canonicalURL, mainEntityOfPage: canonicalURL, datePublished: publishedDate.toISOString(),
+  author: person, image: ogImage, keywords: tags.join(', '), inLanguage: 'en',
+} : currentPath === '/' ? { '@context': 'https://schema.org', ...person } : null;
 
 const links = [
   ['Home', '/'],
@@ -40,7 +56,7 @@ const links = [
 
 function isActive(targetPath: string): boolean {
   const fullTarget = withBase(targetPath).replace(/\/$/, '') || '/';
-  if (targetPath === '/blog/' && currentPath.startsWith(withBase('/blog/').replace(/\/$/, ''))) {
+  if (targetPath === '/blog/' && (currentPath === fullTarget || currentPath.startsWith(`${fullTarget}/`))) {
     return true;
   }
   return currentPath === fullTarget;
@@ -62,8 +78,14 @@ function isActive(targetPath: string): boolean {
   <meta property="og:url" content={canonicalURL} />
   <meta property="og:image" content={ogImage} />
   <meta property="og:image:alt" content={imageAlt} />
+  <meta property="og:site_name" content="Ibrahim Kabore" />
+  {publishedDate && <meta property="article:published_time" content={publishedDate.toISOString()} />}
+  {tags.map(tag => <meta property="article:tag" content={tag} />)}
   <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={pageTitle} />
+  <meta name="twitter:description" content={description} />
   <meta name="twitter:image" content={ogImage} />
+  {structuredData && <script type="application/ld+json" set:html={JSON.stringify(structuredData).replace(/</g, '\\u003c')} />}
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
@@ -72,10 +94,9 @@ function isActive(targetPath: string): boolean {
   />
   <script is:inline>
     (() => {
-      const saved = localStorage.getItem('ik-theme');
-      if (saved === 'dark' || saved === 'light') {
-        document.documentElement.dataset.theme = saved;
-      }
+      let saved;
+      try { saved = localStorage.getItem('ik-theme'); } catch {}
+      document.documentElement.dataset.theme = saved === 'dark' || saved === 'light' ? saved : 'light';
     })();
   </script>
 </head>
@@ -93,8 +114,11 @@ function isActive(targetPath: string): boolean {
           </a>
         ))}
       </nav>
-      <button id="theme" class="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle light/dark mode">
-        ◐
+      <button id="theme" class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false" title="Toggle light/dark mode">
+        <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path class="theme-moon" d="M20.9 13.35A9 9 0 0 1 10.65 3.1 9 9 0 1 0 20.9 13.35Z" />
+          <g class="theme-sun"><circle cx="12" cy="12" r="4" /><path d="M12 2v2m0 16v2M2 12h2m16 0h2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42m0-14.14-1.42 1.42m-11.3 11.3-1.42 1.42" /></g>
+        </svg>
       </button>
     </div>
   </header>
@@ -114,11 +138,13 @@ function isActive(targetPath: string): boolean {
   <script is:inline>
     const themeBtn = document.getElementById('theme');
     if (themeBtn) {
+      themeBtn.setAttribute('aria-pressed', String(document.documentElement.dataset.theme === 'dark'));
       themeBtn.addEventListener('click', () => {
         const current = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
         const next = current === 'dark' ? 'light' : 'dark';
         document.documentElement.dataset.theme = next;
-        localStorage.setItem('ik-theme', next);
+        themeBtn.setAttribute('aria-pressed', String(next === 'dark'));
+        try { localStorage.setItem('ik-theme', next); } catch {}
       });
     }
     document.querySelectorAll('[data-em-u][data-em-d]').forEach((el) => {

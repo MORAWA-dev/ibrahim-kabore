@@ -4,6 +4,7 @@ description: "What a spatially buffered Spanish LUCAS pilot reveals about model 
 date: 2026-11-26
 kind: "Experiment"
 datasets: ["LUCAS Topsoil (Spain, 533 samples)", "Satellite embeddings", "Optical & environmental predictors"]
+repo: "https://github.com/MORAWA-dev/lucas-soc-foundation-model-benchmark"
 tags: ["Soil science", "Spatial validation", "Regression"]
 ---
 
@@ -17,7 +18,7 @@ The pilot evaluates topsoil organic carbon concentration (g/kg, rather than carb
 
 ## 3. Methodology
 
-A frozen spatial split retained 402 development samples and 115 held-out test samples, excluding 16 observations falling inside the spatial buffer zone. CatBoost regression models were trained using spatial cross-validation on development data to compare optical, environmental, bare-soil, and satellite-embedding predictor sets. Residual-quantile intervals (nominal 90%) and development-set SHAP feature importances were evaluated on the spatial holdout.
+A frozen spatial split retained 402 development samples and 115 held-out test samples, excluding 16 observations falling inside the spatial buffer zone. Candidate models (PLSR, Ridge, Random Forest and CatBoost) were compared using buffered development cross-validation. CatBoost was selected for satellite embeddings, and Ridge for bare-soil reflectance. Residual-quantile intervals (nominal 90%) and development-set SHAP feature importances were evaluated on the spatial holdout.
 
 ## 4. Scientific figures and maps
 
@@ -43,9 +44,9 @@ A frozen spatial split retained 402 development samples and 115 held-out test sa
 
 ## 5. Results
 
-The development-selected embedding CatBoost model achieved a held-out RMSE of 8.07 g/kg and $R^2$ of 0.071. Its RMSE was 0.423 g/kg lower than the bare-soil comparator, but the paired spatial-block bootstrap confidence interval spans zero — meaning we found **no demonstrable gain over the bare-soil baseline**.
+The development-selected embedding CatBoost model achieved a held-out RMSE of 8.072 g/kg and $R^2$ of 0.071. The bare-soil Ridge comparator had RMSE 8.495 g/kg. The embedding estimate was lower by 0.423 g/kg (better), but the paired spatial-block bootstrap 95% interval for the improvement (comparator minus candidate) was −0.381 to 0.958 g/kg. It spans zero, so there is **no demonstrable gain over the bare-soil baseline**.
 
-Across the full spatial holdout, a nominal 90% residual-quantile interval achieved 86.1% empirical coverage, but coverage dropped to 47.1% for test observations above the development upper quartile.
+Across the full spatial holdout, a nominal 90% residual-quantile interval achieved 86.1% empirical coverage, but coverage dropped to 47.1% for the 17 test observations above the development upper quartile.
 
 ## 6. Limitations
 
@@ -53,4 +54,4 @@ Predictions regressed strongly toward the mean of the target distribution, sever
 
 ## 7. Reproducible code and references
 
-- **Study artifacts:** Diagnostic RMSE, residual bias, coverage, and SHAP figures are included above; standalone notebooks are not yet published in a separate repository.
+- **Code and results:** [LUCAS SOC benchmark repository](https://github.com/MORAWA-dev/lucas-soc-foundation-model-benchmark). Notebooks and aggregate results are available; restricted sample-level LUCAS reference data are not redistributed.

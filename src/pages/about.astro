@@ -7,7 +7,7 @@ import { withBase } from '../utils/site';
   title="About"
   description="Background, GeoAI research direction, and contact links for Ibrahim Kabore."
 >
-  <div class="pagehead">
+  <div class="pagehead about-head">
     <div class="identity-block">
       <img
         class="identity-avatar"
@@ -18,7 +18,8 @@ import { withBase } from '../utils/site';
       />
       <div class="identity-meta">
         <p class="kicker">Academic profile</p>
-        <h1>About</h1>
+        <h1>Ibrahim Kabore</h1>
+        <p class="identity-role">Geomatics &amp; Remote Sensing Researcher</p>
       </div>
     </div>
     <p class="lede">
@@ -29,6 +30,7 @@ import { withBase } from '../utils/site';
 
   <section class="section">
     <h2>Background</h2>
+    <div class="about-prose">
     <p>
       I hold an <strong>MSc in Geomatics and Environment (Machine Learning)</strong> (2025) and a
       <strong>BSc in Earth Sciences (Geomatics and Land Planning)</strong> (2023) from
@@ -42,13 +44,14 @@ import { withBase } from '../utils/site';
       monitoring research in the Sidi Bennour region using Sentinel-1 SAR and climate time series in
       Google Earth Engine.
     </p>
+    </div>
   </section>
 
   <section class="section">
     <h2>Research direction</h2>
-    <div class="grid">
+    <div class="grid directions-grid">
       {researchDirections.map((dir) => (
-        <article class="card">
+        <article class="direction">
           <h3>{dir.title}</h3>
           <p>{dir.summary}</p>
         </article>

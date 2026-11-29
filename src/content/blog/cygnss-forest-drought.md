@@ -27,7 +27,7 @@ Ridge and Random Forest models were compared with and without CYGNSS reflectivit
 ## 4. Scientific figures and maps
 
 <figure class="research-figure wide">
-  <a href="/images/cygnss/01_expanded_geometry.png"><img src="/images/cygnss/01_expanded_geometry.png" alt="Quality-screened CYGNSS specular points and reflectivity versus incidence angle" loading="lazy"></a>
+  <a href="/images/cygnss/01_expanded_geometry.png"><img src="/images/previews/cygnss-01_expanded_geometry-figure.webp" alt="Quality-screened CYGNSS specular points and reflectivity versus incidence angle" width="2400" height="960" loading="lazy" decoding="async"></a>
   <figcaption>Quality-screened observations across the study area and angular distribution.</figcaption>
 </figure>
 
@@ -53,7 +53,7 @@ Ridge and Random Forest models were compared with and without CYGNSS reflectivit
 
 ## 5. Results
 
-Conventional Ridge performed best among tested configurations (RMSE 0.028055 on the temporal test and 0.026479 on the 3-block spatial test). Adding CYGNSS reflectivity did not improve temporal RMSE. On the 3-block spatial test, Random Forest showed a 0.000272 lower RMSE when adding GNSS-R, though uncertainty could not be estimated reliably because only three held-out spatial blocks were available. All tested models had negative $R^2$.
+All tested models had negative $R^2$: none outperformed a constant test-set mean. Conventional Ridge performed best among tested configurations (RMSE 0.028055 on the temporal test and 0.026479 on the 3-block spatial test, in unitless next-month EVI anomaly units). Adding CYGNSS reflectivity did not improve temporal RMSE. On the 3-block spatial test, Random Forest RMSE fell from 0.026937 to 0.026665 when adding GNSS-R, a reduction of 0.000272; uncertainty could not be estimated reliably with only three held-out spatial blocks.
 
 ## 6. Limitations
 

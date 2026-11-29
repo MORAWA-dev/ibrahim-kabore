@@ -1,13 +1,14 @@
 ---
 import Base from '../../layouts/Base.astro';
 import 'katex/dist/katex.min.css';
-import { noteThumbnails } from '../../data';
+import { noteThumbnails, projects } from '../../data';
 import { getCollection, render } from 'astro:content';
 import {
   withBase,
   formatDate,
   estimateReadingTime,
   buildNoteBibtex,
+  thumbnailSrc,
 } from '../../utils/site';
 
 export async function getStaticPaths() {
@@ -23,6 +24,7 @@ export async function getStaticPaths() {
 const { post, allPosts } = Astro.props;
 const { Content, headings } = await render(post);
 const thumb = noteThumbnails[post.id];
+const study = projects.find((project) => project.noteSlug === post.id);
 const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
 const readMinutes = estimateReadingTime(post.body);
 const postPath = withBase(`/blog/${post.id}/`);
@@ -48,13 +50,15 @@ const related = allPosts
   title={post.data.title}
   description={post.data.description}
   ogType="article"
+  publishedDate={post.data.date}
+  tags={post.data.tags}
   fullBleed={true}
   image={thumb?.src}
   imageAlt={thumb?.alt}
 >
   <article class="d-article">
     <header class="d-title">
-      <a class="article-back" href={withBase('/blog/')}>← All blog posts</a>
+      <a class="article-back" href={withBase('/blog/')}>All blog posts</a>
 
       <div class="article-tags">
         {post.data.tags.map((tag) => (
@@ -75,9 +79,9 @@ const related = allPosts
         <span class="sub">Geomatics &amp; GeoAI</span>
       </div>
       <div>
-        <h3>Affiliation</h3>
-        <p>USMS Beni Mellal</p>
-        <span class="sub">MSc Remote Sensing</span>
+        <h3>Study type</h3>
+        <p>{study?.status ?? post.data.kind}</p>
+        <span class="sub">Independent technical writing</span>
       </div>
       <div>
         <h3>Published</h3>
@@ -88,13 +92,14 @@ const related = allPosts
         <h3>Format</h3>
         <p>{post.data.kind}</p>
         {post.data.repo ? (
-          <a class="sub" href={post.data.repo}>Code &amp; data ↗</a>
+          <a class="sub" href={post.data.repo}>{study?.repoLabel ?? 'Repository'}</a>
         ) : (
-          <span class="sub">Research article</span>
+          <span class="sub">{study ? 'Study write-up' : 'Methods guide'}</span>
         )}
       </div>
     </section>
 
+    <div class="reading-layout">
     {tocHeadings.length >= 2 && (
       <aside class="d-toc" aria-label="Table of contents">
         <p class="d-toc-title">Contents</p>
@@ -107,8 +112,18 @@ const related = allPosts
         </ul>
       </aside>
     )}
-
-    <Content />
+    <div class="reading-body">
+      {study && (
+        <section class="study-summary" aria-label="Summary of findings">
+          <p class="kicker">At a glance</p>
+          <p class="summary-finding">{study.result}</p>
+          <p class="summary-scope"><strong>Scope and limitations:</strong> {study.note}</p>
+          {post.data.datasets.length > 0 && <p class="summary-datasets"><strong>Datasets:</strong> {post.data.datasets.join(' · ')}</p>}
+        </section>
+      )}
+      <Content />
+    </div>
+    </div>
 
     <footer class="d-appendix">
       <div class="d-appendix-inner">
@@ -128,6 +143,7 @@ const related = allPosts
             <div class="related-grid">
               {related.map((item) => (
                 <a class="related-card" href={withBase(`/blog/${item.id}/`)}>
+                  {noteThumbnails[item.id] && <img src={thumbnailSrc(noteThumbnails[item.id].src)} alt={noteThumbnails[item.id].alt} loading="lazy" decoding="async" />}
                   <span class="tag">{item.data.kind} · {item.data.tags[0]}</span>
                   <strong>{item.data.title}</strong>
                   <span class="small mono">{formatDate(item.data.date)}</span>
@@ -143,6 +159,25 @@ const related = allPosts
   <script is:inline>
     const copyBtn = document.getElementById('copy-note-bib');
     const bibEl = document.getElementById('note-bibtex');
+    const sectionLinks = [...document.querySelectorAll('.d-toc a')];
+    const headings = sectionLinks.map(link => document.getElementById(decodeURIComponent(link.hash.slice(1)))).filter(Boolean);
+    if (headings.length) {
+      let pending = false;
+      function updateToc() {
+        pending = false;
+        let active = headings[0];
+        for (const heading of headings) {
+          if (heading.getBoundingClientRect().top <= 110) active = heading;
+          else break;
+        }
+        for (const link of sectionLinks) {
+          if (decodeURIComponent(link.hash.slice(1)) === active.id) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }
+      addEventListener('scroll', () => { if (!pending) { pending = true; requestAnimationFrame(updateToc); } }, { passive: true });
+      updateToc();
+    }
     if (copyBtn && bibEl) {
       copyBtn.addEventListener('click', async () => {
         await navigator.clipboard.writeText(bibEl.textContent || '');

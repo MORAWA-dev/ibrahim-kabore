@@ -1,41 +1,49 @@
 ---
 import type { ProjectStudy } from '../data';
-import { withBase } from '../utils/site';
+import { withBase, thumbnailSrc } from '../utils/site';
 
 interface Props {
   project: ProjectStudy;
+  compact?: boolean;
 }
 
-const { project } = Astro.props;
+const { project, compact = false } = Astro.props;
 const studyHref = project.noteSlug
   ? withBase(`/blog/${project.noteSlug}/`)
   : project.href
     ? withBase(project.href)
     : undefined;
-const imageSrc = project.image ? withBase(project.image) : undefined;
+const imageSrc = project.image ? thumbnailSrc(project.image) : undefined;
 const actionLabel = project.actionLabel ?? 'Read article';
 ---
-<article class="card research-card">
+<article class:list={['card', 'research-card', { 'compact-card': compact }]}>
   {imageSrc && studyHref && (
     <a href={studyHref}>
       <img
-        class="project-image"
+        class:list={['project-image', { 'basin-map': project.noteSlug === 'grace-upper-indus-water-storage' }]}
         src={imageSrc}
         alt={project.imageAlt ?? `Research figure: ${project.name}`}
         loading="lazy"
+        decoding="async"
       />
     </a>
   )}
+  {project.noteSlug === 'grace-upper-indus-water-storage' && project.image && <a class="map-fullsize" href={project.image}>View map at full resolution</a>}
   <div class="tag">{project.area}</div>
   <h3>{studyHref ? <a href={studyHref}>{project.name}</a> : project.name}</h3>
+  <p class="project-status">{project.status}</p>
   <p>{project.description}</p>
-  <p class="dataset-line"><strong>Datasets:</strong> {project.datasets.join(' · ')}</p>
-  <p class="result">{project.result}</p>
-  <p class="small">{project.note}</p>
+  {!compact && (
+    <>
+      <p class="dataset-line"><strong>Datasets:</strong> {project.datasets.join(' · ')}</p>
+      <div class="project-finding"><span class="kicker">Finding</span><p class="result">{project.result}</p></div>
+      <p class="project-limitation"><strong>Scope:</strong> {project.note}</p>
+    </>
+  )}
   {(studyHref || project.repo) && (
     <div class="card-actions">
-      {studyHref && <a href={studyHref}>{actionLabel} →</a>}
-      {project.repo && <a href={project.repo}>Repository ↗</a>}
+      {studyHref && <a href={studyHref}>{actionLabel}</a>}
+      {project.repo && <a href={project.repo}>{project.repoLabel ?? 'Repository'}</a>}
     </div>
   )}
 </article>

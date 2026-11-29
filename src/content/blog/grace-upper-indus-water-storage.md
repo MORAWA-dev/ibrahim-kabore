@@ -53,7 +53,7 @@ All datasets were sampled in EPSG:4326 with explicit physical pixel-area weighti
 
 Both domains exhibit statistically detectable negative linear TWS trends, with Upper Indus showing a larger seasonal peak-to-trough range (~9.4 cm vs. ~7.2 cm). Recent observations after 2021 fall predominantly below the fitted linear trend in both basins, though no formal change-point test was conducted.
 
-| Same-month association | Indus r | Indus adjusted p | Upper Indus r | Upper Indus adjusted p |
+| Exploratory same-month association (lag 0) | Indus r | Indus adjusted p | Upper Indus r | Upper Indus adjusted p |
 |---|---:|---:|---:|---:|
 | Precipitation | 0.358 | 0.0000324 | 0.245 | 0.00100 |
 | Temperature | −0.350 | 0.000628 | −0.234 | 0.00617 |
