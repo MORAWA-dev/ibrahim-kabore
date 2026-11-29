@@ -42,8 +42,8 @@ export const projects: ProjectStudy[] = [
     description:
       'Processed 2,304 NASA CYGNSS L1 granules and combined geometry-adjusted reflectivity with optical and climate anomalies across the southern Amazon (2019–2024).',
     result:
-      'Ridge joint RMSE 0.026479; RF +0.000272 EVI gain (all R² < 0).',
-    note: 'Matched holdouts; block CI unestimable with only 3 held spatial blocks; no canopy water validation.',
+      'Ridge joint RMSE 0.026479; RF 0.000272 lower RMSE with GNSS-R (all R² < 0).',
+    note: 'Pilot with temporal test and 3-block spatial test (too few blocks for a reliable block CI); no canopy water validation.',
     image: '/images/cygnss/southern_amazon_cygnss.png',
     imageAlt: 'QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023',
     noteSlug: 'cygnss-forest-drought',
@@ -87,8 +87,8 @@ export const projects: ProjectStudy[] = [
     description:
       'Compared satellite embeddings and conventional spectral predictors with spatially buffered validation in Spain.',
     result:
-      '8.07 g/kg RMSE (R² = 0.071); −0.423 g/kg vs. bare-soil (paired block CI spans zero).',
-    note: '90% interval covered 86.1% overall and 47.1% in upper quartile; high-SOC underestimated.',
+      '8.07 g/kg RMSE (R² = 0.071); 0.423 g/kg lower RMSE than bare-soil, with paired block CI spanning zero (no demonstrable gain).',
+    note: 'Nominal 90% interval covered 86.1% overall and 47.1% above the development upper quartile; high-SOC underestimated.',
     image: '/images/lucas/04_aggregate_observed_predicted.png',
     imageAlt: 'Aggregate observed versus predicted soil organic carbon by concentration bin',
     noteSlug: 'lucas-soc',
@@ -113,10 +113,9 @@ export const projects: ProjectStudy[] = [
     status: 'Completed pilot',
     datasets: ['EnMAP L2A (180/224 bands, Groningen)', 'Dutch crop-register parcels'],
     description:
-      'Evaluated continuous imaging spectroscopy for parcel-level crop classification against simulated multispectral baselines.',
-    result:
-      '+0.0267 macro-F1 (+2.67 pp; 95% block CI: +0.84 to +4.52 pp vs. broad S2 bands).',
-    note: '28 held-out spatial blocks; single-scene mono-temporal acquisition; no cross-season transfer.',
+      'Evaluated spectral representations for parcel-level crop mapping on spatially held-out blocks.',
+    result: '+0.0267 macro-F1 in the paired comparison.',
+    note: '28 test blocks; single-scene experiment without cross-season transfer; no block CI computed.',
     image: '/images/enmap/04_parcel_maps.png',
     imageAlt: 'Reference crop labels, predicted parcel maps and correctness over Groningen',
     noteSlug: 'enmap-crop-spectra',
