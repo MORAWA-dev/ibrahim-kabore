@@ -52,7 +52,7 @@ Six matched configurations were evaluated: compact U-Nets (optical, radar, and f
 | TerraMind radar | 0.1052 |
 | TerraMind fusion | 0.1859 |
 
-TerraMind fusion outperformed U-Net fusion by 5.66 percentage points on the southern holdout. Across 1,000 paired 10 km spatial-block bootstrap replicates, 711 replicates retained all reference-supported crop classes, yielding a conditional confidence interval of 2.87–10.41 percentage points. The difference between TerraMind fusion and TerraMind optical had a bootstrap interval spanning zero.
+TerraMind fusion outperformed U-Net fusion by 5.66 percentage points on the southern holdout (computed from unrounded macro-F1 scores; rounded values display as 18.59% vs. 12.94%). Under 1,000 paired 10 km spatial-block bootstrap resamples, 289 resamples omitted at least one rare reference crop class present in the southern holdout and were excluded so macro-F1 remained defined over the same class set. Across the 711 surviving replicates that retained all reference-supported crop classes, the conditional 95% interval is 2.87–10.41 percentage points. Conditioning on surviving replicates can bias the interval relative to an unconditional estimate. The difference between TerraMind fusion and TerraMind optical had a bootstrap interval spanning zero.
 
 ## 6. Limitations
 

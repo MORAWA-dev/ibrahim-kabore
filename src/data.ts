@@ -41,8 +41,9 @@ export const projects: ProjectStudy[] = [
     ],
     description:
       'Processed 2,304 NASA CYGNSS L1 granules and combined geometry-adjusted reflectivity with optical and climate anomalies across the southern Amazon (2019–2024).',
-    result: '308,920 QA-passing observations; no consistent incremental EVI prediction gain.',
-    note: 'Matched temporal and spatial-temporal holdouts; no independent canopy water validation.',
+    result:
+      'Ridge joint RMSE 0.026479; RF +0.000272 EVI gain (all R² < 0).',
+    note: 'Matched holdouts; block CI unestimable with only 3 held spatial blocks; no canopy water validation.',
     image: '/images/cygnss/southern_amazon_cygnss.png',
     imageAlt: 'QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023',
     noteSlug: 'cygnss-forest-drought',
@@ -55,8 +56,9 @@ export const projects: ProjectStudy[] = [
     datasets: ['GRACE/GRACE-FO RL06.3Mv04', 'ERA5-Land', 'MODIS MOD10A1', 'HydroBASINS v1'],
     description:
       'Integrated satellite gravimetry, climate reanalysis, and snow cover across nested Indus catchments (2003–2023).',
-    result: 'Upper Indus TWS trend −7.62 mm/year (−0.762 cm/yr); snow r = 0.271.',
-    note: '210 observed GRACE months; coarse mascon resolution; exploratory associations.',
+    result:
+      'Upper Indus TWS −7.62 mm/yr (95% HAC CI: −9.72 to −5.51); snow r = 0.271 (BH p = 0.0152).',
+    note: '210 observed GRACE months; 12-month Bartlett HAC covariance; coarse ~3° mascon resolution.',
     image:
       'https://raw.githubusercontent.com/MORAWA-dev/grace-indus-water-storage/main/qgis/upper_indus_elevation_map.png',
     imageAlt: 'SRTM elevation and nested HydroBASINS boundaries in the Indus Basin',
@@ -70,8 +72,9 @@ export const projects: ProjectStudy[] = [
     datasets: ['PASTIS-R (400 patches)', 'Sentinel-2', 'Sentinel-1 SAR'],
     description:
       'Six optical, radar, and fusion configurations evaluated on geographically separated PASTIS-R patches.',
-    result: '18.59% crop macro-F1; +5.66 pp (unrounded) vs. fusion U-Net (95% conditional block CI: 2.87–10.41 pp).',
-    note: 'Single southern-region holdout; limited absolute performance.',
+    result:
+      '18.59% macro-F1; +5.66 pp (unrounded) vs. U-Net (conditional block CI: 2.87–10.41 pp; 711/1,000 reps).',
+    note: '289 resamples missing a rare class were excluded; single southern holdout; modest absolute F1.',
     image: '/images/terramind/06_segmentation_comparison.png',
     imageAlt: 'Satellite RGB, reference crop labels and model predictions on held-out PASTIS-R patches',
     noteSlug: 'terramind-geographic-generalization',
@@ -83,8 +86,9 @@ export const projects: ProjectStudy[] = [
     datasets: ['LUCAS Topsoil (Spain, 533 samples)', 'Satellite embeddings', 'Optical & terrain covariates'],
     description:
       'Compared satellite embeddings and conventional spectral predictors with spatially buffered validation in Spain.',
-    result: '8.07 g/kg held-out RMSE; R² = 0.071.',
-    note: 'Embedding gains were uncertain; high-SOC samples were underestimated.',
+    result:
+      '8.07 g/kg RMSE (R² = 0.071); −0.423 g/kg vs. bare-soil (paired block CI spans zero).',
+    note: '90% interval covered 86.1% overall and 47.1% in upper quartile; high-SOC underestimated.',
     image: '/images/lucas/04_aggregate_observed_predicted.png',
     imageAlt: 'Aggregate observed versus predicted soil organic carbon by concentration bin',
     noteSlug: 'lucas-soc',
@@ -96,7 +100,8 @@ export const projects: ProjectStudy[] = [
     datasets: ['HLS burn-scar chips (804 total, 100 km block split)'],
     description:
       'Compared U-Net with frozen and partially fine-tuned Prithvi on geographically held-out HLS chips.',
-    result: '0.8221 burned-class IoU (0.9024 F1) for partial fine-tuning.',
+    result:
+      '0.8221 burn IoU (0.9024 F1); +0.77 pp IoU vs. frozen Prithvi (block CI: 0.24–1.44 pp).',
     note: '163 test chips; model comparison on a frozen geographic split.',
     image: '/images/prithvi/04_segmentation_comparison.png',
     imageAlt: 'HLS RGB scenes, reference burn masks and segmentation predictions',

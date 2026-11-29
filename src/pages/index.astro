@@ -35,7 +35,7 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
       </p>
 
       <div class="identity-links" aria-label="Research profiles and contact">
-        <a href="mailto:ibrakabore01@gmail.com">Email</a>
+        <a href={withBase('/about/#contact')} data-em-u="ibrakabore01" data-em-d="gmail.com">Email</a>
         <a href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en" rel="me">Google Scholar ↗</a>
         <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID ↗</a>
         <a href="https://www.researchgate.net/profile/Ibrahim-Kabore-4?ev=hdr_xprf" rel="me">ResearchGate ↗</a>
@@ -67,9 +67,9 @@ const posts = (await getCollection('blog', ({ data }) => !data.draft)).sort(
         <div class="bar" style="width: 74.36%"></div>
       </div>
       <p class="small">
-        Southern PASTIS-R holdout crop macro-F1 (0–25% scale). Unrounded paired gain: +5.66 pp
-        (10 km spatial-block bootstrap conditional CI: 2.87–10.41 pp across 711/1,000 replicates).
-        Absolute performance remains limited.
+        Southern PASTIS-R holdout crop macro-F1 (0–25% scale). Unrounded paired gain: +5.66 pp.
+        Conditional 10 km block-bootstrap interval: 2.87–10.41 pp (711/1,000 replicates retaining
+        all reference classes; 289 omitted at least one rare class).
       </p>
       <a href={withBase('/blog/terramind-geographic-generalization/')}>Read the full study →</a>
     </aside>

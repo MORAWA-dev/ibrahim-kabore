@@ -103,7 +103,7 @@ function isActive(targetPath: string): boolean {
   </main>
   <footer class="shell footer">
     <span>© {new Date().getFullYear()} Ibrahim Kabore · Geomatics, Remote Sensing &amp; GeoAI</span>
-    <a href="mailto:ibrakabore01@gmail.com">Email</a>
+    <a href={withBase('/about/#contact')} data-em-u="ibrakabore01" data-em-d="gmail.com">Email</a>
     <a href="https://scholar.google.com/citations?user=KD0o82oAAAAJ&hl=en" rel="me">Scholar</a>
     <a href="https://orcid.org/0009-0006-1008-5628" rel="me">ORCID</a>
     <a href="https://github.com/MORAWA-dev" rel="me">GitHub</a>
@@ -121,6 +121,11 @@ function isActive(targetPath: string): boolean {
         localStorage.setItem('ik-theme', next);
       });
     }
+    document.querySelectorAll('[data-em-u][data-em-d]').forEach((el) => {
+      const addr = `${el.getAttribute('data-em-u')}@${el.getAttribute('data-em-d')}`;
+      el.setAttribute('href', `mailto:${addr}`);
+      if (el.hasAttribute('data-em-show')) el.textContent = addr;
+    });
   </script>
 </body>
 </html>
