@@ -2,12 +2,8 @@ import { defineConfig } from 'astro/config';
 import remarkMath from 'remark-math';
 import rehypeKatex from 'rehype-katex';
 
-// To switch to your custom domain (e.g. from GitHub Student Developer Pack):
-// 1. Update `site` to 'https://ibrahimkabore.me' (or '.dev')
-// 2. Remove `base` (or set it to '/')
-// 3. Add `public/CNAME` containing your domain name
-const site = 'https://morawa-dev.github.io';
-const base = '/ibrahim-kabore';
+const site = 'https://ibrahimkabore.me';
+const base = '/';
 
 /** Prefix root-relative `/images/...` links in Markdown with `base` when deployed under a subpath. */
 function rehypeBaseImages(basePath) {

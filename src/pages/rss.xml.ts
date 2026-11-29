@@ -11,7 +11,7 @@ export async function GET(context: { site: URL | undefined }) {
     title: 'Ibrahim Kabore: GeoAI & Remote Sensing Blog',
     description:
       'Geomatics, remote sensing, GeoAI, and spatial data science articles by Ibrahim Kabore.',
-    site: context.site ?? 'https://morawa-dev.github.io',
+    site: context.site ?? 'https://ibrahimkabore.me',
     items: posts.map((post) => ({
       title: post.data.title,
       pubDate: post.data.date,
