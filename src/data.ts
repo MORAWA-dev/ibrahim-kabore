@@ -113,9 +113,10 @@ export const projects: ProjectStudy[] = [
     status: 'Completed pilot',
     datasets: ['EnMAP L2A (180/224 bands, Groningen)', 'Dutch crop-register parcels'],
     description:
-      'Evaluated spectral representations for parcel-level crop mapping on spatially held-out blocks.',
-    result: '+0.0267 macro-F1 in the paired comparison.',
-    note: '28 test blocks; single-scene experiment without cross-season transfer.',
+      'Evaluated continuous imaging spectroscopy for parcel-level crop classification against simulated multispectral baselines.',
+    result:
+      '+0.0267 macro-F1 (+2.67 pp; 95% block CI: +0.84 to +4.52 pp vs. broad S2 bands).',
+    note: '28 held-out spatial blocks; single-scene mono-temporal acquisition; no cross-season transfer.',
     image: '/images/enmap/04_parcel_maps.png',
     imageAlt: 'Reference crop labels, predicted parcel maps and correctness over Groningen',
     noteSlug: 'enmap-crop-spectra',
