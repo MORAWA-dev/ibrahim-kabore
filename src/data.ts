@@ -31,6 +31,21 @@ export interface PublicationEntry {
 
 export const projects: ProjectStudy[] = [
   {
+    name: 'UAV-GEOINT',
+    area: 'UAV remote sensing · geospatial engineering',
+    status: 'Technical report',
+    datasets: ['Bürgewald multispectral UAV imagery', 'MicaSense RedEdge-P'],
+    description:
+      'Processed three multispectral UAV workloads with OpenDroneMap and integrated spectral and structural analysis, Random Forest classification, COG/STAC products and a containerized geospatial application.',
+    result:
+      'Largest workload: 1,500 images, 6,188.76 m² valid footprint at approximately 5 cm spacing. Audited 4,712 unique reference pixels across 37 polygons; 34 COG assets, seven REST paths and five passing tests.',
+    note: 'Image-derived reference labels; ten held-out test polygons. No independent field accuracy or cross-site validation. AI-assisted development and documentation disclosed in the technical note.',
+    image: 'https://raw.githubusercontent.com/MORAWA-dev/UAV-GEOINT/42e2534f58f6947acf87b2501725c640df8805df/docs/images/optimized/01_dashboard_rgb.jpg',
+    imageAlt: 'UAV-GEOINT multispectral orthomosaic explorer and raster statistics',
+    noteSlug: 'uav-geoint',
+    repo: 'https://github.com/MORAWA-dev/UAV-GEOINT',
+  },
+  {
     name: 'CYGNSS forest drought indicators',
     area: 'GNSS-R · tropical forests',
     status: 'Research pilot',
@@ -287,6 +302,10 @@ export const publications: PublicationEntry[] = [
 ];
 
 export const noteThumbnails: Record<string, { src: string; alt: string }> = {
+  'uav-geoint': {
+    src: 'https://raw.githubusercontent.com/MORAWA-dev/UAV-GEOINT/42e2534f58f6947acf87b2501725c640df8805df/docs/images/optimized/01_dashboard_rgb.jpg',
+    alt: 'UAV-GEOINT multispectral orthomosaic explorer',
+  },
   'cygnss-forest-drought': {
     src: '/images/cygnss/southern_amazon_cygnss.png',
     alt: 'QGIS maps of CYGNSS reflectivity, anomalies and observation counts during 2023',
